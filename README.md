@@ -21,13 +21,33 @@
 
 * Given I add a $2000 paycheck to my income from $0, when I ask the app to add $2000 accidentally as -$2000, then the operation reports an error outcome, because you cannot add a negative monthly income.
 
-The project specifications can be found in [ELMS](https://elms.ltic.ubc.ca/#/2026w1/cpsc-210/project).
+### Story 2: I want the number of rows I need to add all my transactions under a category to add on their own, I do not want to add rows manually like on a spreadsheet
 
-### Repository Mechanics
+#### Statement
 
-The mechanics of working with this repository can be found in [DEV.md](DEV.md).
+> As a mobile user, I want to add individual transactions to the spreadsheet through a big button on the right side that asks me to enter the transaction name, transaction date, and transaction amount.  If I run out of rows, the application will automatically expand the category to include the new transaction.
 
-For Phase 1 you will mainly edit this file and add new model files to your `src/` directory and test files in your `test/` directory.Most of the provided files will be used in Phase 2 and Phase 3 (specifically the Framework files, described in [FRAMEWORK.md](FRAMEWORK.md)). 
+#### Success Criteria
+
+* Given I have enough space to add 10 transactions to a category on the spreadsheet, if I use up all 10 rows and I want to add another transaction, another row space will appear to accomodate that 11th transaction.
+
+#### Error Criteria
+
+* Given I add a new transaction, when I accidentally leave one of the categories empty, like transaction name, date, or amount, then the operation reports an error outcome, because all categories are required to be completed to make a valid transaction.
+
+### Story 3: I want to visualize (...)
+
+#### Statement
+
+> As a mobile user, I want to add individual transactions to the spreadsheet through a big button on the right side that asks me to enter the transaction name, transaction date, and transaction amount.  If I run out of rows, the application will automatically expand the category to include the new transaction.
+
+#### Success Criteria
+
+* Given I have enough space to add 10 transactions to a category on the spreadsheet, if I use up all 10 rows and I want to add another transaction, another row space will appear to accomodate that 11th transaction.
+
+#### Error Criteria
+
+* Given I add a new transaction, when I accidentally leave one of the categories empty, like transaction name, date, or amount, then the operation reports an error outcome, because all categories are required to be completed to make a valid transaction.
 
 _____________________________________________________________________________
 
