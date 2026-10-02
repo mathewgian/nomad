@@ -149,31 +149,19 @@ export function cashBalance(budget: Budget): number {
  * @param {Date} fromYear starting year of search
  * @param {Date} toYear ending year of search
  * 
- * @returns {Transaction[]} transactions filtered by date
+ * @returns {Result<Transaction[], string>} transactions filtered by date
  */
-export function filterYear(transactions: Transaction[], fromYear: Date, toYear: Date): Transaction[] {
-    // if (fromDate.year > toDate.year) {
-    //     return {
-    //         ok: false,
-    //         error: "fromDate is after toDate"
-    //     };
-    // } else if (fromDate.month > toDate.month) {
-    //     return {
-    //         ok: false,
-    //         error: "fromDate is after toDate"
-    //     };
-    // } else if (fromDate.day > toDate.day) {
-    //     return {
-    //         ok: false,
-    //         error: "fromDate is after toDate"
-    //     };
-    // } else {
-    // return {
-    //     ok: true,
-    //     value: {
-    return transactions
-        .filter((transaction: Transaction) => transaction.date.year >= fromYear.year && transaction.date.year <= toYear.year)
+export function filterYear(transactions: Transaction[], fromYear: Date, toYear: Date): Result<Transaction[], string> {
+    if (fromYear.year > toYear.year) {
+        return {
+            ok: false,
+            error: "fromYear needs to be before toYear"
+        };
+    } else {
+        return {
+            ok: true,
+            value: transactions
+                .filter((transaction: Transaction) => transaction.date.year >= fromYear.year && transaction.date.year <= toYear.year)
+        }
+    }
 }
-//         }
-//     }
-// }

@@ -1,8 +1,7 @@
 # NOMAD
-## An on the go budgeting app
+## An on-the-go budgeting app
 
 - Budgeting spreadsheet designed for one hand
-- Automatically see how your spending habits compared with recommended guidelines
 - Visualize your financial health in real time
 
 ## User Interview
@@ -15,7 +14,7 @@
 
 #### Success Criteria
 
-* Given I enter $500 on restaurants, $100 on groceries, $100 on transportation, $10 on healthcare, $50 on household expenses, $50 on personal expenses, and $500 on entertainment expenses, when I see the category summaries, then I can see the totals added up.
+* Given I enter $500 on restaurants, $100 on groceries, $100 on transportation, $10 on healthcare, $50 on household expenses, $50 on personal expenses, and $500 on entertainment expenses, when I want to see how much I have spent in a category, I have a way to see the transaction amounts added up for that category.
 
 #### Error Criteria
 
@@ -25,7 +24,7 @@
 
 #### Statement
 
-> As a mobile user, I want to add individual transactions to the spreadsheet through a separate page that asks me to enter the transaction name, transaction date, and transaction amount.
+> As a mobile user, I want to add individual transactions to the spreadsheet through a separate page that asks me to enter the transaction name, transaction date, and transaction amount, instead of entering individual cells like in a spreadsheet.
 
 #### Success Criteria
 
@@ -33,13 +32,13 @@
 
 #### Error Criteria
 
-* Given I add a new transaction, when I accidentally enter an invalid value into one of the boxes, like a transaction date of year 500 BCE (-500), then the operation reports an error, because all categories are required to have valid values to make a valid transaction.
+* Given I add a new transaction, when I accidentally enter an invalid value into one of the boxes, like a transaction date of year 500 BCE (-500), then the operation reports an error instead of actually entering the value like in a spreadsheet, because all categories are required to have valid values to make a valid transaction.
 
-### Story 3: I want to visualize my spending habits on a donut chart that can be compared to a pie chart of a model recommended by a reputed financial institution
+### Story 3: I want to visualize my spending habits on a donut chart
 
 #### Statement
 
-> As a learner in financial wellness, I want to visualize how my spending compares to recommended guidelines by reputed financial institutions in an intuitive, clear way like a donut or pie chart so I know how I stack up without looking at numbers.
+> As a learner in financial wellness, I want to visualize my spending in a clear way like a donut or pie chart so I know how I stack up without looking at numbers.
 
 #### Success Criteria
 
@@ -49,21 +48,21 @@
 
 * Given I have a donut chart with my spending categories, when I try to set the colour of one of my spending categories the same as another spending category, then the operations reports an error outcome, because all categories should have different colours.
 
-### Story 4: I want to be able to filter my spending by months to see which months I spent too much and which months I could have spent a little more compared to the model.
+### Story 4: I want to be able to filter my spending by years to see how my spending habits have improved or diminished over time.
 
 #### Statement
 
-> As a traveller who spends more money on vacation months compared to months I am back home, I want to be able to filter my budget analysis to specific months so I get a clear picture of how my spending is on vacation versus back home, or from one specific date to another specific date.
+> As someone learning how to budget, I want to be able to filter my spending by specific years so I get a clear picture of how my spending have changed over time and build healthy financial habits early.
 
 #### Success Criteria
 
-* Given I spent $1500 in April and $3000 in May, when I set my filter to only look at transactions from 01-Apr to 30-Apr, then I should only see I spent $1500.
+* Given I spent $2500 in 2023, $3000 in 2024, $2000 in 2025, and $1900 in 2026, when I set my filter to only look at transactions from 2025 to 2026, then I should only see my transactions from 2025 and 2026 which summing up would equal $3900.
 
 #### Error Criteria
 
-* Given I have a range of transaction dates, when the fromDate is later than my toDate for my range endpoints, then the operations reports an error outcome, because fromDate should be earlier than toDate.
+* Given I have a range of transaction dates, if the starting endpoint is later than my ending endpoint, then the operations reports an error outcome, because the starting endpoint should be earlier than the ending endpoint.
 
-_____________________________________________________________________________
+_________________________________________________________________
 
 # TITLE
 ## SubTitle!

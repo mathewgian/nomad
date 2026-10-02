@@ -253,7 +253,11 @@ describe("filterYear", () => {
             [],
             { day: 1, month: 1, year: 2023 },
             { day: 6, month: 7, year: 2023 }
-        ), [])
+        ), {
+            ok: true,
+            value: []
+        }
+        )
     )
 
     test(
@@ -270,11 +274,15 @@ describe("filterYear", () => {
                 const testFromDay1: Date = { day: 1, month: 1, year: 1 };
                 const testToDay1: Date = { day: 12, month: 12, year: 2026 };
                 return filterYear(testArray1, testFromDay1, testToDay1);
-            }, [{
+            }, {
+            ok: true,
+            value: [{
                 name: "Savio Volpe",
                 date: { day: 30, month: 11, year: 2023 },
                 category: "Restaurants",
                 amount: 50,
-            }])
+            }]
+        }
+        )
     )
 })
