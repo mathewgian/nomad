@@ -7,15 +7,15 @@
 
 ## User Interview
 
-### Story 1: See how much I have spent in a category compared to official recommended guidelines
+### Story 1: See how much I have spent in a category
 
 #### Statement
 
-> As a student, I want to see how much I have spent in a specific category like restaurants, groceries, transportation, etc., compared to the recommended guidelines by the Government or reputed financial institution, so that I know what types of expenses to cut back on.
+> As a student, I want to see how much I have spent in a specific category like restaurants, groceries, or transportation so that I know what types of expenses to cut back on.
 
 #### Success Criteria
 
-* Given I spend $500 on restaurants, $100 on groceries, $100 on transportation, $10 on healthcare, $50 on household expenses, $50 on personal expenses, and $500 on entertainment expenses, when I ask which components am I overspending on, then I get the entertainment category per the 50/30/20 rule by Wealthsimple.
+* Given I enter $500 on restaurants, $100 on groceries, $100 on transportation, $10 on healthcare, $50 on household expenses, $50 on personal expenses, and $500 on entertainment expenses, when I see the category summaries, then I can see the totals added up.
 
 #### Error Criteria
 
@@ -25,15 +25,15 @@
 
 #### Statement
 
-> As a mobile user, I want to add individual transactions to the spreadsheet through a big button on the right side that asks me to enter the transaction name, transaction date, and transaction amount.  If I run out of rows, the application will automatically expand the category to include the new transaction.
+> As a mobile user, I want to add individual transactions to the spreadsheet through a separate page that asks me to enter the transaction name, transaction date, and transaction amount.
 
 #### Success Criteria
 
-* Given I have enough space to add 10 transactions to a category on the spreadsheet, if I use up all 10 rows and I want to add another transaction, another row space will appear to accomodate that 11th transaction.
+* Given I want to add a transaction for Savio Volpe on 5 September 2026 that costs $50, if I add that transaction, I will be able to see that reflected on the budget.
 
 #### Error Criteria
 
-* Given I add a new transaction, when I accidentally leave one of the categories empty, like transaction name, date, or amount, then the operation reports an error outcome, because all categories are required to be completed to make a valid transaction.
+* Given I add a new transaction, when I accidentally enter an invalid value into one of the boxes, like a transaction date of year 500 BCE (-500), then the operation reports an error, because all categories are required to have valid values to make a valid transaction.
 
 ### Story 3: I want to visualize my spending habits on a donut chart that can be compared to a pie chart of a model recommended by a reputed financial institution
 
@@ -47,7 +47,7 @@
 
 #### Error Criteria
 
-* Given I have a donut chart with my spending categories, when I try to set the colour of one of my spending categories the same as another spending category, then the operations reports an error outcome, because all categories should be different colours.
+* Given I have a donut chart with my spending categories, when I try to set the colour of one of my spending categories the same as another spending category, then the operations reports an error outcome, because all categories should have different colours.
 
 ### Story 4: I want to be able to filter my spending by months to see which months I spent too much and which months I could have spent a little more compared to the model.
 
