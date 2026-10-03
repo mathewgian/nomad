@@ -98,7 +98,7 @@ describe("sumTransactions", () => {
                     ],
                     savings: [],
                 };
-                return sumTransactions(budget1.expenses, "Restaurants") // need to return to avoid void error
+                return sumTransactions(budget1.expenses) // need to return to avoid void error
             }, 50)
     )
 
@@ -111,7 +111,7 @@ describe("sumTransactions", () => {
                     expenses: [],
                     savings: [],
                 };
-                return sumTransactions(budget1.expenses, "Restaurants") // need to return to avoid void error
+                return sumTransactions(budget1.expenses) // need to return to avoid void error
             }, 0)
     )
 })

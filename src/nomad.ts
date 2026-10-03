@@ -76,9 +76,8 @@ export function makeTransaction(name: string, date: Date, category: Category, am
  * 
  * @returns {number} the total amount of that category
  */
-export function sumTransactions(transactions: Transaction[], name: Category): number {
+export function sumTransactions(transactions: Transaction[]): number {
     const sumTransactions: number | undefined = transactions
-        .filter((transaction: Transaction) => transaction.category === name)
         .reduce((sum: number, transaction: Transaction) => sum + transaction.amount, 0);
 
     if (sumTransactions === undefined) {
@@ -124,21 +123,22 @@ export function addTransaction(budget: Budget, transaction: Transaction): void {
  * @returns {number} cashBalance
  */
 export function cashBalance(budget: Budget): number {
-    return sumTransactions(budget.income, "Income") - sumTransactions(budget.expenses, "Restaurants") -
-        sumTransactions(budget.expenses, "Groceries") -
-        sumTransactions(budget.expenses, "Transportation") -
-        sumTransactions(budget.expenses, "Healthcare") -
-        sumTransactions(budget.expenses, "Education") -
-        sumTransactions(budget.expenses, "Household Expenses") -
-        sumTransactions(budget.expenses, "Personal Expenses") -
-        sumTransactions(budget.expenses, "Retail") -
-        sumTransactions(budget.expenses, "Entertainment & Recreation") -
-        sumTransactions(budget.expenses, "Travel") -
-        sumTransactions(budget.expenses, "Foreign Currency Transactions") -
-        sumTransactions(budget.savings, "Savings") -
-        sumTransactions(budget.savings, "TFSA") -
-        sumTransactions(budget.savings, "FHSA") -
-        sumTransactions(budget.savings, "RRSP");
+    return sumTransactions(budget.income) - 
+    sumTransactions(budget.expenses) -
+        // sumTransactions(budget.expenses, "Groceries") -
+        // sumTransactions(budget.expenses, "Transportation") -
+        // sumTransactions(budget.expenses, "Healthcare") -
+        // sumTransactions(budget.expenses, "Education") -
+        // sumTransactions(budget.expenses, "Household Expenses") -
+        // sumTransactions(budget.expenses, "Personal Expenses") -
+        // sumTransactions(budget.expenses, "Retail") -
+        // sumTransactions(budget.expenses, "Entertainment & Recreation") -
+        // sumTransactions(budget.expenses, "Travel") -
+        // sumTransactions(budget.expenses, "Foreign Currency Transactions") -
+        sumTransactions(budget.savings)
+        // sumTransactions(budget.savings, "TFSA") -
+        // sumTransactions(budget.savings, "FHSA") -
+        // sumTransactions(budget.savings, "RRSP");
 
 }
 
