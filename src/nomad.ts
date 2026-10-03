@@ -72,7 +72,7 @@ export function makeTransaction(name: string, date: Date, category: Category, am
 /**
  * Sums the transaction amounts
  * 
- * @param {Category} category the category being summed up
+ * @param {Transaction[]} transactions list of transactions to sum up
  * 
  * @returns {number} the total amount of that category
  */
