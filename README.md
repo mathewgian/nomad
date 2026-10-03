@@ -34,19 +34,19 @@
 
 * Given I add a new transaction, when I accidentally enter an invalid value into one of the boxes, like a transaction date of year 500 BCE (-500), then the operation reports an error instead of actually entering the value like in a spreadsheet, because all categories are required to have valid values to make a valid transaction.
 
-### Story 3: I want to visualize my spending habits on a donut chart
+### Story 3: I want to visualize my transactions by category
 
 #### Statement
 
-> As a learner in financial wellness, I want to visualize my spending in a clear way like a donut or pie chart so I know how I stack up without looking at numbers.
+> As a learner in financial wellness, I want to visualize each of my transactions by categories so I know what to cut back on.
 
 #### Success Criteria
 
-* Given I have $2000 which I entered in income, when I spend it and add to the spreadsheet $500 on restaurants, $100 on groceries, $100 on transportation, $10 on healthcare, $50 on household expenses, $50 on personal expenses, and $500 on entertainment expenses, I should see a donut chart with roughly 1/3 cash balance representing the $690 cash balance left over, and different colours representing my spending on each of those categories.
+* Given I spent $5 at a coffee shop, $15 on lunch, and $20 on dinner which all belong in the "Restaurants" category, I want my transactions to show up in the correct category on the budget, so that I can see what spending category to cut back on.
 
 #### Error Criteria
 
-* Given I have a donut chart with my spending categories, when I try to set the colour of one of my spending categories the same as another spending category, then the operations reports an error outcome, because all categories should have different colours.
+* Given I have am selecting which transaction categories to view, when I try to set a category with no transactions, then the operation returns an error because there are no items to view.
 
 ### Story 4: I want to be able to filter my spending by years to see how my spending habits have improved or diminished over time.
 

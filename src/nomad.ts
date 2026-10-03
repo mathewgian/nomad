@@ -165,3 +165,26 @@ export function filterYear(transactions: Transaction[], fromYear: Date, toYear: 
         }
     }
 }
+
+/**
+ * Filters transactions between by category
+ * 
+ * @param {Transaction[]} transactions list of transactions to be filtered
+ * @param {Category} category transaction category to view
+ * 
+ * @returns {Result<Transaction[], string>} transactions filtered by date
+ */
+export function filterCategory(transactions: Transaction[], category: Category): Result<Transaction[], string> {
+    if (transactions.filter((transaction: Transaction) => transaction.category === category).length === 0) {
+        return {
+            ok: false,
+            error: "no items"
+        };
+    } else {
+        return {
+            ok: true,
+            value: transactions
+                .filter((transaction: Transaction) => transaction.category === category)
+        }
+    }
+}

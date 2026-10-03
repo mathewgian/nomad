@@ -9,7 +9,8 @@ import {
     sumTransactions,
     addTransaction,
     cashBalance,
-    filterYear
+    filterYear,
+    filterCategory,
 } from "../src/nomad";
 
 describe("makeBudget", () => {
@@ -282,6 +283,63 @@ describe("filterYear", () => {
                 category: "Restaurants",
                 amount: 50,
             }]
+        }
+        )
+    )
+})
+
+describe("filterCategory", () => {
+    test(
+        "filterCategory check v1",
+        checkExpect(() => filterCategory(
+            [],
+            "Healthcare",
+        ), {
+            ok: false,
+            error: "no items"
+        }
+        )
+    )
+
+    test(
+        "filterYear check v2",
+        checkExpect(
+            () => {
+                const transaction1: Transaction = {
+                    name: "Savio Volpe",
+                    date: { day: 30, month: 11, year: 2023 },
+                    category: "Restaurants",
+                    amount: 50,
+                }
+                const testArray1: Transaction[] = [transaction1];
+                return filterCategory(testArray1, "Restaurants");
+            }, {
+            ok: true,
+            value: [{
+                name: "Savio Volpe",
+                date: { day: 30, month: 11, year: 2023 },
+                category: "Restaurants",
+                amount: 50,
+            }]
+        }
+        )
+    )
+
+    test(
+        "filterYear check v2",
+        checkExpect(
+            () => {
+                const transaction1: Transaction = {
+                    name: "Savio Volpe",
+                    date: { day: 30, month: 11, year: 2023 },
+                    category: "Restaurants",
+                    amount: 50,
+                }
+                const testArray1: Transaction[] = [transaction1];
+                return filterCategory(testArray1, "Travel");
+            }, {
+            ok: false,
+            error: "no items"
         }
         )
     )
