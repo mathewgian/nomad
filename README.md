@@ -1,12 +1,11 @@
 # NOMAD
 ## An on-the-go budgeting app
 
-- Budgeting spreadsheet designed for one hand
-- Visualize your financial health in real time
+Budgeting tool designed for one hand.  Visualize your financial health in real time.  Easily add transactions to categories to see your spending habits.  The choice budgeting tool for on-the-go budgeters who don't want to plug in their bank accounts to track expenses but also don't want to open a spreadsheet all the time.
 
-## User Interview
+## User Stories
 
-### Story 1: See how much I have spent in a category
+### Story 1: Category summaries
 
 #### Statement
 
@@ -20,11 +19,11 @@
 
 * Given I add a $2000 paycheck to my income from $0, when I ask the app to add $2000 accidentally as -$2000, then the operation reports an error outcome, because you cannot add a negative monthly income.
 
-### Story 2: I want the number of rows I need to add all my transactions under a category to add on their own, I do not want to add rows manually like on a spreadsheet
+### Story 2: Add transactions individually
 
 #### Statement
 
-> As a mobile user, I want to add individual transactions to the spreadsheet through a separate page that asks me to enter the transaction name, transaction date, and transaction amount, instead of entering individual cells like in a spreadsheet.
+> As a mobile user, I want to add individual transactions to the spreadsheet through an intuitive, separate page that asks me to enter the transaction name, transaction date, and transaction amount, instead of entering individual cells like in a spreadsheet.
 
 #### Success Criteria
 
@@ -34,11 +33,11 @@
 
 * Given I add a new transaction, when I accidentally enter an invalid value into one of the boxes, like a transaction date of year 500 BCE (-500), then the operation reports an error instead of actually entering the value like in a spreadsheet, because all categories are required to have valid values to make a valid transaction.
 
-### Story 3: I want to visualize my transactions by category
+### Story 3: Visualize transactions by category
 
 #### Statement
 
-> As a learner in financial wellness, I want to visualize each of my transactions by categories so I know what to cut back on.
+> As someone starting my financial literacy journey, I want to visualize each of my transactions by categories so I know what to cut back on.
 
 #### Success Criteria
 
@@ -48,7 +47,7 @@
 
 * Given I have am selecting which transaction categories to view, when I try to set a category with no transactions, then the operation returns an error because there are no items to view.
 
-### Story 4: I want to be able to filter my spending by years to see how my spending habits have improved or diminished over time.
+### Story 4: Filter spending by years
 
 #### Statement
 
