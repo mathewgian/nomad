@@ -79,6 +79,59 @@ describe("makeTransaction", () => {
         })
     )
 
+    test(
+        "makeTransaction check v5",
+        checkExpect(() => makeTransaction(
+            "Savio Volpe",
+            { day: 32, month: 12, year: 2026 },
+            "Restaurants",
+            50), {
+            ok: false,
+            error: "invalid transaction"
+        })
+    )
+
+    test(
+        "makeTransaction check v5",
+        checkExpect(() => makeTransaction(
+            "Savio Volpe",
+            { day: 31, month: 13, year: 2026 },
+            "Restaurants",
+            50), {
+            ok: false,
+            error: "invalid transaction"
+        })
+    )
+
+    test(
+        "makeTransaction check v6",
+        checkExpect(() => makeTransaction(
+            "Savio Volpe",
+            { day: 31, month: 12, year: 2026 },
+            "Restaurants",
+            50), {
+            ok: true,
+            value: {
+                name: "Savio Volpe",
+                date: { day: 31, month: 12, year: 2026 },
+                category: "Restaurants",
+                amount: 50,
+            }
+        })
+    )
+
+    test(
+        "makeTransaction check v6",
+        checkExpect(() => makeTransaction(
+            "Savio Volpe",
+            { day: 31, month: 12, year: 2026 },
+            "Restaurants",
+            0), {
+            ok: false,
+            error: "invalid transaction"
+        })
+    )
+
 })
 
 describe("sumTransactions", () => {
@@ -143,6 +196,74 @@ describe("addTransaction", () => {
                 amount: 50,
             }],
             savings: [],
+        })
+    )
+
+    test(
+        "addTransaction check v2",
+        checkExpect(
+            () => {
+                const budget1: Budget = {
+                    income: [],
+                    expenses: [],
+                    savings: [],
+                };
+                const transaction1: Transaction = {
+                    name: "Wage",
+                    date: { day: 25, month: 12, year: 2021 },
+                    category: "Income",
+                    amount: 2000,
+                }
+                addTransaction(budget1, transaction1); // do not return to avoid void error
+                return budget1;
+            }, {
+            income: [{
+                name: "Wage",
+                date: { day: 25, month: 12, year: 2021 },
+                category: "Income",
+                amount: 2000,
+            }],
+            expenses: [],
+            savings: [],
+        })
+    )
+
+    test(
+        "addTransaction check v3",
+        checkExpect(
+            () => {
+                const budget1: Budget = {
+                    income: [{
+                        name: "Wage",
+                        date: { day: 25, month: 12, year: 2021 },
+                        category: "Income",
+                        amount: 2000,
+                    }],
+                    expenses: [],
+                    savings: [],
+                };
+                const transaction1: Transaction = {
+                    name: "TFSA Contribution",
+                    date: { day: 01, month: 01, year: 2022 },
+                    category: "TFSA",
+                    amount: 500,
+                }
+                addTransaction(budget1, transaction1); // do not return to avoid void error
+                return budget1;
+            }, {
+            income: [{
+                name: "Wage",
+                date: { day: 25, month: 12, year: 2021 },
+                category: "Income",
+                amount: 2000,
+            }],
+            expenses: [],
+            savings: [{
+                name: "TFSA Contribution",
+                date: { day: 01, month: 01, year: 2022 },
+                category: "TFSA",
+                amount: 500,
+            }],
         })
     )
 
@@ -212,7 +333,7 @@ describe("cashBalance", () => {
     )
 
     test(
-        "cashBalance check v3",
+        "cashBalance check v4",
         checkExpect(
             () => {
                 const budget1: Budget = {
@@ -286,6 +407,19 @@ describe("filterYear", () => {
         }
         )
     )
+
+    test(
+        "filterYear check v3",
+        checkExpect(() => filterYear(
+            [],
+            { day: 1, month: 1, year: 2023 },
+            { day: 6, month: 7, year: 2022 }
+        ), {
+            ok: false,
+            error: "fromYear needs to be before toYear"
+        }
+        )
+    )
 })
 
 describe("filterCategory", () => {
@@ -326,7 +460,7 @@ describe("filterCategory", () => {
     )
 
     test(
-        "filterYear check v2",
+        "filterYear check v3",
         checkExpect(
             () => {
                 const transaction1: Transaction = {

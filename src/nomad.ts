@@ -123,8 +123,8 @@ export function addTransaction(budget: Budget, transaction: Transaction): void {
  * @returns {number} cashBalance
  */
 export function cashBalance(budget: Budget): number {
-    return sumTransactions(budget.income) - 
-    sumTransactions(budget.expenses) -
+    return sumTransactions(budget.income) -
+        sumTransactions(budget.expenses) -
         // sumTransactions(budget.expenses, "Groceries") -
         // sumTransactions(budget.expenses, "Transportation") -
         // sumTransactions(budget.expenses, "Healthcare") -
@@ -136,9 +136,9 @@ export function cashBalance(budget: Budget): number {
         // sumTransactions(budget.expenses, "Travel") -
         // sumTransactions(budget.expenses, "Foreign Currency Transactions") -
         sumTransactions(budget.savings)
-        // sumTransactions(budget.savings, "TFSA") -
-        // sumTransactions(budget.savings, "FHSA") -
-        // sumTransactions(budget.savings, "RRSP");
+    // sumTransactions(budget.savings, "TFSA") -
+    // sumTransactions(budget.savings, "FHSA") -
+    // sumTransactions(budget.savings, "RRSP");
 
 }
 
@@ -167,7 +167,7 @@ export function filterYear(transactions: Transaction[], fromYear: Date, toYear: 
 }
 
 /**
- * Filters transactions between by category
+ * Filters transactions by category
  * 
  * @param {Transaction[]} transactions list of transactions to be filtered
  * @param {Category} category transaction category to view
