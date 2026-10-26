@@ -3,6 +3,15 @@
 
 Budgeting tool designed for one hand.  Visualize your financial health in real time.  Easily add transactions to categories to see your spending habits.  The choice budgeting tool for on-the-go budgeters who don't want to plug in their bank accounts to track expenses but also don't want to open a spreadsheet all the time.
 
+## User Interview
+
+Interviewee: a student
+
+What I learned: how information should be presented and divided, how user would interact with the app
+
+What I changed: present information as categories, associate each transaction with a date for ease of information sorting and filtering, have one big button to enter all information comprising a transaction instead of entering information directly into cells
+
+
 ## User Stories
 
 ### Story 1: Category summaries
