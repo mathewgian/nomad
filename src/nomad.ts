@@ -168,35 +168,35 @@ export type Category = "Income" | "Restaurants" | "Groceries" | "Transportation"
 //     }
 // }
 
-/**
- * Filters transactions by category
- * 
- * @param {Transaction[]} transactions list of transactions to be filtered
- * @param {Category} category transaction category to view
- * 
- * @returns {Result<Transaction[], string>} transactions filtered by date
- */
-export function filterCategory(transactions: Transaction[], category: Category): Result<Transaction[], string> {
-    if (transactions.filter((transaction: Transaction) => transaction.category === category).length === 0) {
-        return {
-            ok: false,
-            error: "no items"
-        };
-    } else {
-        return {
-            ok: true,
-            value: transactions
-                .filter((transaction: Transaction) => transaction.category === category)
-        }
-    }
-}
+// /**
+//  * Filters transactions by category
+//  * 
+//  * @param {Transaction[]} transactions list of transactions to be filtered
+//  * @param {Category} category transaction category to view
+//  * 
+//  * @returns {Result<Transaction[], string>} transactions filtered by date
+//  */
+// export function filterCategory(transactions: Transaction[], category: Category): Result<Transaction[], string> {
+//     if (transactions.filter((transaction: Transaction) => transaction.category === category).length === 0) {
+//         return {
+//             ok: false,
+//             error: "no items"
+//         };
+//     } else {
+//         return {
+//             ok: true,
+//             value: transactions
+//                 .filter((transaction: Transaction) => transaction.category === category)
+//         }
+//     }
+// }
 
 // Phase 2:
 
 /**
  * A valid transaction that can be added to the budget
  * 
- * Precondition:
+ * Class invariants:
  * - 0 < amount
  * - 0 < date.day <= 31
  * - 0 < day.month <= 12
@@ -204,55 +204,70 @@ export function filterCategory(transactions: Transaction[], category: Category):
  * 
  */
 export class Transaction {
-    name: string = "";
-    date: Date = {
+    private name: string = "";
+    private date: Date = {
         day: 1,
         month: 1,
         year: 1900,
     }
-    category: Category = "Income";
-    amount: number = 0;
+    private category: Category = "Income";
+    private amount: number = 0;
 
-    constructor(amount: number, date: Date) {
+    public constructor(amount: number, date: Date) {
         if (0 > amount && 0 >= date.day && date.day > 31 && 0 >= date.month && date.month > 12 && 0 > date.year) {
             throw new Error("invalid transaction");
         }
+    }
+
+    public get transactionName(): string {
+        return this.name;
+    }
+
+    public get transactionDate(): Date {
+        return this.date;
+    }
+
+    public get transactionCategory(): Category {
+        return this.category;
+    }
+
+    public get transactionAmount(): number {
+        return this.amount;
     }
 }
 
 /**
  * A valid budget
- * 
- * @returns a new budget
+ *
  */
 export class Budget {
-    income: Transaction[] = [];
-    expenses: Transaction[] = [];
-    savings: Transaction[] = [];
+    private income: Transaction[] = [];
+    private expenses: Transaction[] = [];
+    private savings: Transaction[] = [];
 
-    addTransaction(budget: Budget, transaction: Transaction): void {
-        if (transaction.category === "Income") {
+    public addTransaction(budget: Budget, transaction: Transaction): void {
+        if (transaction.transactionCategory === "Income") {
             budget.income.push(transaction);
         } else if (
-            transaction.category === "Restaurants" || transaction.category === "Groceries" ||
-            transaction.category === "Transportation" ||
-            transaction.category === "Healthcare" ||
-            transaction.category === "Education" ||
-            transaction.category === "Household Expenses" ||
-            transaction.category === "Personal Expenses" ||
-            transaction.category === "Retail" ||
-            transaction.category === "Entertainment & Recreation" ||
-            transaction.category === "Travel" ||
-            transaction.category === "Foreign Currency Transactions") {
+            transaction.transactionCategory === "Restaurants" || transaction.transactionCategory === "Groceries" ||
+            transaction.transactionCategory === "Transportation" ||
+            transaction.transactionCategory === "Healthcare" ||
+            transaction.transactionCategory === "Education" ||
+            transaction.transactionCategory === "Household Expenses" ||
+            transaction.transactionCategory === "Personal Expenses" ||
+            transaction.transactionCategory === "Retail" ||
+            transaction.transactionCategory === "Entertainment & Recreation" ||
+            transaction.transactionCategory === "Travel" ||
+            transaction.transactionCategory === "Foreign Currency Transactions") {
             budget.expenses.push(transaction);
         } else {
             budget.savings.push(transaction);
         }
     }
 
-    sumTransactions(transactions: Transaction[]): number {
+    public sumTransactions(transactions: Transaction[]): number {
         const sumTransactions: number | undefined = transactions
-            .reduce((sum: number, transaction: Transaction) => sum + transaction.amount, 0);
+            .reduce((sum: number, transaction: Transaction) => sum + transaction.transactionAmount, 0);
 
         if (sumTransactions === undefined) {
             return 0
@@ -261,28 +276,28 @@ export class Budget {
         }
     }
 
-    cashBalance(budget: Budget): number {
+    public cashBalance(budget: Budget): number {
         return this.sumTransactions(budget.income)
             - this.sumTransactions(budget.expenses)
             - this.sumTransactions(budget.savings);
     }
 
-    filterYear(transactions: Transaction[], fromYear: Date, toYear: Date): Transaction[] {
+    public filterYear(transactions: Transaction[], fromYear: Date, toYear: Date): Transaction[] {
         if (fromYear.year > toYear.year) {
             throw new Error("fromYear needs to be before toYear");
         } else {
             return transactions
-                .filter((transaction: Transaction) => transaction.date.year >= fromYear.year && transaction.date.year <= toYear.year)
+                .filter((transaction: Transaction) => transaction.transactionDate.year >= fromYear.year && transaction.transactionDate.year <= toYear.year)
 
         }
     }
 
-    filterCategory(transactions: Transaction[], category: Category): Transaction[] {
-        if (transactions.filter((transaction: Transaction) => transaction.category === category).length === 0) {
-            throw new Error("no itmes");
+    public filterCategory(transactions: Transaction[], category: Category): Transaction[] {
+        if (transactions.filter((transaction: Transaction) => transaction.transactionCategory === category).length === 0) {
+            throw new Error("no items");
         } else {
             return transactions
-                .filter((transaction: Transaction) => transaction.category === category)
+                .filter((transaction: Transaction) => transaction.transactionCategory === category)
         }
     }
 }
