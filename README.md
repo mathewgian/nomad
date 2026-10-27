@@ -54,7 +54,7 @@ What I changed: present information as categories, associate each transaction wi
 
 #### Error Criteria
 
-* Given I have am selecting which transaction categories to view, when I try to set a category with no transactions, then the operation returns an error because there are no items to view.
+* Given I am selecting which transaction categories to view, when I try to set a category with no transactions, then the operation returns an error because there are no items to view.
 
 ### Story 4: Filter spending by years
 
@@ -69,6 +69,34 @@ What I changed: present information as categories, associate each transaction wi
 #### Error Criteria
 
 * Given I have a range of transaction dates, if the starting endpoint is later than my ending endpoint, then the operations reports an error outcome, because the starting endpoint should be earlier than the ending endpoint.
+
+### Story 5: Saving State
+
+#### Statement
+
+> As someone who edits my budget frequently, I want to be able to save my budget as a downloadable file so I can return to my budget at a later time.
+
+#### Success Criteria
+
+* Given I enter a $20 transaction in the Restaurant category, $10 transaction in the Grocery category, and a $40 transaction in the Transportation category, when I save my file, then a new budgeting file will appear in my downloads folder and opening the file would return the same budget with all my transactions intact.
+
+#### Error Criteria
+
+* Given I have a $20 transaction in the Restaurant category, $10 transaction in the Grocery category, and a $40 transaction in the Transportation category, when I save the file with a negative income entered, then an error is reported, because a negative income breaks the income value invariant.
+
+### Story 6: Loading and Restoring State
+
+#### Statement
+
+> As someone who edits my budget frequently, I want to be able to open my budget from a previously saved file so I can continue updating my budget with new transactions.
+
+#### Success Criteria
+
+* Given I have a saved budget file with a $20 transaction in the Restaurant category, $10 transaction in the Grocery category, and a $40 transaction in the Transportation category, when I open that file, then all three transactions are still intact.
+
+#### Error Criteria
+
+* Given I have a $20 transaction in the Restaurant category, $10 transaction in the Grocery category, and a $40 transaction in the Transportation category, when I open the file and one of the transactions is missing, unreadable, or hold values that would produce an error, then an error is reported, because that would break the budget invariant.
 
 _________________________________________________________________
 
