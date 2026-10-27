@@ -1,11 +1,13 @@
 import { Result } from "@ubccpsc/210-toolkit/core";
 
-export type Transaction = {
-    name: string;
-    date: Date;
-    category: Category;
-    amount: number;
-}
+// Phase 1:
+
+// export type Transaction = {
+//     name: string;
+//     date: Date;
+//     category: Category;
+//     amount: number;
+// }
 
 export type Date = {
     day: number;
@@ -15,156 +17,156 @@ export type Date = {
 
 export type Category = "Income" | "Restaurants" | "Groceries" | "Transportation" | "Healthcare" | "Education" | "Household Expenses" | "Personal Expenses" | "Retail" | "Entertainment & Recreation" | "Travel" | "Foreign Currency Transactions" | "Savings" | "TFSA" | "FHSA" | "RRSP";
 
-export type Budget = {
-    income: Transaction[];
-    expenses: Transaction[];
-    savings: Transaction[];
-}
+// export type Budget = {
+//     income: Transaction[];
+//     expenses: Transaction[];
+//     savings: Transaction[];
+// }
 
-/**
- * Creates an empty budget
- * 
- * @returns a new budget starting from 0 income, no expenses, and no savings
- */
-export function makeBudget(): Budget {
-    return {
-        income: [],
-        expenses: [],
-        savings: [],
-    }
-}
+// /**
+//  * Creates an empty budget
+//  * 
+//  * @returns a new budget starting from 0 income, no expenses, and no savings
+//  */
+// export function makeBudget(): Budget {
+//     return {
+//         income: [],
+//         expenses: [],
+//         savings: [],
+//     }
+// }
 
-/**
- * Makes a valid transaction that can be added to the budget
- * 
- * Precondition:
- * - 0 < amount
- * - 0 < date.day <= 31
- * - 0 < day.month <= 12
- * - 0 < day.year
- * 
- * @param {string} name name of the transaction
- * @param {Date} date date of the transaction
- * @param {Category} category category the transaction belongs under
- * @param {number} amount transaction amount
- * 
- * @return {Result<Transaction, string>} returns a valid transaction or error
- */
-export function makeTransaction(name: string, date: Date, category: Category, amount: number): Result<Transaction, string> {
-    if (0 < amount && 0 < date.day && date.day <= 31 && 0 < date.month && date.month <= 12 && 0 < date.year) {
-        return {
-            ok: true,
-            value: {
-                name: name,
-                date: date,
-                category: category,
-                amount: amount,
-            }
-        }
-    } else {
-        return {
-            ok: false,
-            error: "invalid transaction"
-        }
-    }
-}
+// /**
+//  * Makes a valid transaction that can be added to the budget
+//  * 
+//  * Precondition:
+//  * - 0 < amount
+//  * - 0 < date.day <= 31
+//  * - 0 < day.month <= 12
+//  * - 0 < day.year
+//  * 
+//  * @param {string} name name of the transaction
+//  * @param {Date} date date of the transaction
+//  * @param {Category} category category the transaction belongs under
+//  * @param {number} amount transaction amount
+//  * 
+//  * @return {Result<Transaction, string>} returns a valid transaction or error
+//  */
+// export function makeTransaction(name: string, date: Date, category: Category, amount: number): Result<Transaction, string> {
+//     if (0 < amount && 0 < date.day && date.day <= 31 && 0 < date.month && date.month <= 12 && 0 < date.year) {
+//         return {
+//             ok: true,
+//             value: {
+//                 name: name,
+//                 date: date,
+//                 category: category,
+//                 amount: amount,
+//             }
+//         }
+//     } else {
+//         return {
+//             ok: false,
+//             error: "invalid transaction"
+//         }
+//     }
+// }
 
-/**
- * Sums the transaction amounts
- * 
- * @param {Transaction[]} transactions list of transactions to sum up
- * 
- * @returns {number} the total amount of that category
- */
-export function sumTransactions(transactions: Transaction[]): number {
-    const sumTransactions: number | undefined = transactions
-        .reduce((sum: number, transaction: Transaction) => sum + transaction.amount, 0);
+// /**
+//  * Sums the transaction amounts
+//  * 
+//  * @param {Transaction[]} transactions list of transactions to sum up
+//  * 
+//  * @returns {number} the total amount of that category
+//  */
+// export function sumTransactions(transactions: Transaction[]): number {
+//     const sumTransactions: number | undefined = transactions
+//         .reduce((sum: number, transaction: Transaction) => sum + transaction.amount, 0);
 
-    if (sumTransactions === undefined) {
-        return 0
-    } else {
-        return sumTransactions;
-    }
-}
+//     if (sumTransactions === undefined) {
+//         return 0
+//     } else {
+//         return sumTransactions;
+//     }
+// }
 
-/**
- * Adds a transaction to the budget
- * 
- * @param {Budget} budget 
- * @param {Transaction} transaction 
- * 
- * @returns {void}
- */
-export function addTransaction(budget: Budget, transaction: Transaction): void {
-    if (transaction.category === "Income") {
-        budget.income.push(transaction);
-    } else if (
-        transaction.category === "Restaurants" || transaction.category === "Groceries" ||
-        transaction.category === "Transportation" ||
-        transaction.category === "Healthcare" ||
-        transaction.category === "Education" ||
-        transaction.category === "Household Expenses" ||
-        transaction.category === "Personal Expenses" ||
-        transaction.category === "Retail" ||
-        transaction.category === "Entertainment & Recreation" ||
-        transaction.category === "Travel" ||
-        transaction.category === "Foreign Currency Transactions") {
-        budget.expenses.push(transaction);
-    } else {
-        budget.savings.push(transaction);
-    }
-}
+// /**
+//  * Adds a transaction to the budget
+//  * 
+//  * @param {Budget} budget 
+//  * @param {Transaction} transaction 
+//  * 
+//  * @returns {void}
+//  */
+// export function addTransaction(budget: Budget, transaction: Transaction): void {
+//     if (transaction.category === "Income") {
+//         budget.income.push(transaction);
+//     } else if (
+//         transaction.category === "Restaurants" || transaction.category === "Groceries" ||
+//         transaction.category === "Transportation" ||
+//         transaction.category === "Healthcare" ||
+//         transaction.category === "Education" ||
+//         transaction.category === "Household Expenses" ||
+//         transaction.category === "Personal Expenses" ||
+//         transaction.category === "Retail" ||
+//         transaction.category === "Entertainment & Recreation" ||
+//         transaction.category === "Travel" ||
+//         transaction.category === "Foreign Currency Transactions") {
+//         budget.expenses.push(transaction);
+//     } else {
+//         budget.savings.push(transaction);
+//     }
+// }
 
-/**
- * Returns cashBalance with income - expenses - savings of a budget
- * 
- * @param {Budget} budget budget retrieving cashBalance of
- * 
- * @returns {number} cashBalance
- */
-export function cashBalance(budget: Budget): number {
-    return sumTransactions(budget.income) -
-        sumTransactions(budget.expenses) -
-        // sumTransactions(budget.expenses, "Groceries") -
-        // sumTransactions(budget.expenses, "Transportation") -
-        // sumTransactions(budget.expenses, "Healthcare") -
-        // sumTransactions(budget.expenses, "Education") -
-        // sumTransactions(budget.expenses, "Household Expenses") -
-        // sumTransactions(budget.expenses, "Personal Expenses") -
-        // sumTransactions(budget.expenses, "Retail") -
-        // sumTransactions(budget.expenses, "Entertainment & Recreation") -
-        // sumTransactions(budget.expenses, "Travel") -
-        // sumTransactions(budget.expenses, "Foreign Currency Transactions") -
-        sumTransactions(budget.savings)
-    // sumTransactions(budget.savings, "TFSA") -
-    // sumTransactions(budget.savings, "FHSA") -
-    // sumTransactions(budget.savings, "RRSP");
+// /**
+//  * Returns cashBalance with income - expenses - savings of a budget
+//  * 
+//  * @param {Budget} budget budget retrieving cashBalance of
+//  * 
+//  * @returns {number} cashBalance
+//  */
+// export function cashBalance(budget: Budget): number {
+//     return sumTransactions(budget.income) -
+//         sumTransactions(budget.expenses) -
+//         // sumTransactions(budget.expenses, "Groceries") -
+//         // sumTransactions(budget.expenses, "Transportation") -
+//         // sumTransactions(budget.expenses, "Healthcare") -
+//         // sumTransactions(budget.expenses, "Education") -
+//         // sumTransactions(budget.expenses, "Household Expenses") -
+//         // sumTransactions(budget.expenses, "Personal Expenses") -
+//         // sumTransactions(budget.expenses, "Retail") -
+//         // sumTransactions(budget.expenses, "Entertainment & Recreation") -
+//         // sumTransactions(budget.expenses, "Travel") -
+//         // sumTransactions(budget.expenses, "Foreign Currency Transactions") -
+//         sumTransactions(budget.savings)
+//     // sumTransactions(budget.savings, "TFSA") -
+//     // sumTransactions(budget.savings, "FHSA") -
+//     // sumTransactions(budget.savings, "RRSP");
 
-}
+// }
 
-/**
- * Filters transactions between fromYear and toYear
- * 
- * @param {Transaction[]} transactions list of transactions to be filtered
- * @param {Date} fromYear starting year of search
- * @param {Date} toYear ending year of search
- * 
- * @returns {Result<Transaction[], string>} transactions filtered by date
- */
-export function filterYear(transactions: Transaction[], fromYear: Date, toYear: Date): Result<Transaction[], string> {
-    if (fromYear.year > toYear.year) {
-        return {
-            ok: false,
-            error: "fromYear needs to be before toYear"
-        };
-    } else {
-        return {
-            ok: true,
-            value: transactions
-                .filter((transaction: Transaction) => transaction.date.year >= fromYear.year && transaction.date.year <= toYear.year)
-        }
-    }
-}
+// /**
+//  * Filters transactions between fromYear and toYear
+//  * 
+//  * @param {Transaction[]} transactions list of transactions to be filtered
+//  * @param {Date} fromYear starting year of search
+//  * @param {Date} toYear ending year of search
+//  * 
+//  * @returns {Result<Transaction[], string>} transactions filtered by date
+//  */
+// export function filterYear(transactions: Transaction[], fromYear: Date, toYear: Date): Result<Transaction[], string> {
+//     if (fromYear.year > toYear.year) {
+//         return {
+//             ok: false,
+//             error: "fromYear needs to be before toYear"
+//         };
+//     } else {
+//         return {
+//             ok: true,
+//             value: transactions
+//                 .filter((transaction: Transaction) => transaction.date.year >= fromYear.year && transaction.date.year <= toYear.year)
+//         }
+//     }
+// }
 
 /**
  * Filters transactions by category
@@ -184,6 +186,102 @@ export function filterCategory(transactions: Transaction[], category: Category):
         return {
             ok: true,
             value: transactions
+                .filter((transaction: Transaction) => transaction.category === category)
+        }
+    }
+}
+
+// Phase 2:
+
+/**
+ * A valid transaction that can be added to the budget
+ * 
+ * Precondition:
+ * - 0 < amount
+ * - 0 < date.day <= 31
+ * - 0 < day.month <= 12
+ * - 0 < day.year
+ * 
+ */
+export class Transaction {
+    name: string = "";
+    date: Date = {
+        day: 1,
+        month: 1,
+        year: 1900,
+    }
+    category: Category = "Income";
+    amount: number = 0;
+
+    constructor(amount: number, date: Date) {
+        if (0 > amount && 0 >= date.day && date.day > 31 && 0 >= date.month && date.month > 12 && 0 > date.year) {
+            throw new Error("invalid transaction");
+        }
+    }
+}
+
+/**
+ * A valid budget
+ * 
+ * @returns a new budget
+ */
+export class Budget {
+    income: Transaction[] = [];
+    expenses: Transaction[] = [];
+    savings: Transaction[] = [];
+
+    addTransaction(budget: Budget, transaction: Transaction): void {
+        if (transaction.category === "Income") {
+            budget.income.push(transaction);
+        } else if (
+            transaction.category === "Restaurants" || transaction.category === "Groceries" ||
+            transaction.category === "Transportation" ||
+            transaction.category === "Healthcare" ||
+            transaction.category === "Education" ||
+            transaction.category === "Household Expenses" ||
+            transaction.category === "Personal Expenses" ||
+            transaction.category === "Retail" ||
+            transaction.category === "Entertainment & Recreation" ||
+            transaction.category === "Travel" ||
+            transaction.category === "Foreign Currency Transactions") {
+            budget.expenses.push(transaction);
+        } else {
+            budget.savings.push(transaction);
+        }
+    }
+
+    sumTransactions(transactions: Transaction[]): number {
+        const sumTransactions: number | undefined = transactions
+            .reduce((sum: number, transaction: Transaction) => sum + transaction.amount, 0);
+
+        if (sumTransactions === undefined) {
+            return 0
+        } else {
+            return sumTransactions;
+        }
+    }
+
+    cashBalance(budget: Budget): number {
+        return this.sumTransactions(budget.income)
+            - this.sumTransactions(budget.expenses)
+            - this.sumTransactions(budget.savings);
+    }
+
+    filterYear(transactions: Transaction[], fromYear: Date, toYear: Date): Transaction[] {
+        if (fromYear.year > toYear.year) {
+            throw new Error("fromYear needs to be before toYear");
+        } else {
+            return transactions
+                .filter((transaction: Transaction) => transaction.date.year >= fromYear.year && transaction.date.year <= toYear.year)
+
+        }
+    }
+
+    filterCategory(transactions: Transaction[], category: Category): Transaction[] {
+        if (transactions.filter((transaction: Transaction) => transaction.category === category).length === 0) {
+            throw new Error("no itmes");
+        } else {
+            return transactions
                 .filter((transaction: Transaction) => transaction.category === category)
         }
     }
