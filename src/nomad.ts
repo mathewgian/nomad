@@ -204,19 +204,19 @@ export type Category = "Income" | "Restaurants" | "Groceries" | "Transportation"
  * 
  */
 export class Transaction {
-    private name: string = "";
-    private date: Date = {
-        day: 1,
-        month: 1,
-        year: 1900,
-    }
-    private category: Category = "Income";
+    private name: string;
+    private date: Date;
+    private category: Category;
     private amount: number = 0;
 
-    public constructor(amount: number, date: Date) {
+    public constructor(name: string, date: Date, category: Category, amount: number) {
         if (0 > amount && 0 >= date.day && date.day > 31 && 0 >= date.month && date.month > 12 && 0 > date.year) {
             throw new Error("invalid transaction");
         }
+        this.name = name;
+        this.date = date;
+        this.category = category;
+        this.amount = amount;
     }
 
     public get transactionName(): string {
@@ -245,9 +245,9 @@ export class Budget {
     private expenses: Transaction[] = [];
     private savings: Transaction[] = [];
 
-    public addTransaction(budget: Budget, transaction: Transaction): void {
+    public addTransaction(transaction: Transaction): void {
         if (transaction.transactionCategory === "Income") {
-            budget.income.push(transaction);
+            this.income.push(transaction);
         } else if (
             transaction.transactionCategory === "Restaurants" || transaction.transactionCategory === "Groceries" ||
             transaction.transactionCategory === "Transportation" ||
@@ -259,13 +259,13 @@ export class Budget {
             transaction.transactionCategory === "Entertainment & Recreation" ||
             transaction.transactionCategory === "Travel" ||
             transaction.transactionCategory === "Foreign Currency Transactions") {
-            budget.expenses.push(transaction);
+            this.expenses.push(transaction);
         } else {
-            budget.savings.push(transaction);
+            this.savings.push(transaction);
         }
     }
 
-    public sumTransactions(transactions: Transaction[]): number {
+    public sumTransactions(transactions: Transaction[]): number { // sumIncome, sumExpenses, sumSavings can call this, and amend sumTransactions to use Category as a parameter
         const sumTransactions: number | undefined = transactions
             .reduce((sum: number, transaction: Transaction) => sum + transaction.transactionAmount, 0);
 
@@ -276,10 +276,10 @@ export class Budget {
         }
     }
 
-    public cashBalance(budget: Budget): number {
-        return this.sumTransactions(budget.income)
-            - this.sumTransactions(budget.expenses)
-            - this.sumTransactions(budget.savings);
+    public cashBalance(): number {
+        return this.sumTransactions(this.income)
+            - this.sumTransactions(this.expenses)
+            - this.sumTransactions(this.savings);
     }
 
     public filterYear(transactions: Transaction[], fromYear: Date, toYear: Date): Transaction[] {
@@ -299,5 +299,17 @@ export class Budget {
             return transactions
                 .filter((transaction: Transaction) => transaction.transactionCategory === category)
         }
+    }
+
+    public get incomeList(): Transaction[] {
+        return this.income;
+    }
+
+    public get expensesList(): Transaction[] {
+        return this.expenses;
+    }
+
+    public get savingsList(): Transaction[] {
+        return this.savings;
     }
 }
