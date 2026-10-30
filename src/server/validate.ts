@@ -134,3 +134,4 @@ export function parseTransaction(body: unknown): Result<Transaction, string> {
 		value: new Transaction(name, date, category, amount.value)
 	}
 }
+

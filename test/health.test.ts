@@ -3,6 +3,8 @@ import { dispatch } from "../src/server/framework/router";
 import { routes } from "../src/server/routes";
 import type { BudgetSeed, BudgetService } from "../src/server/service";
 import { transaction, startTestClient, budget, type TestClient } from "../src/server/framework/testClient";
+import { writeFile } from "node:fs";
+import { join } from "node:path";
 
 // An example endpoint You won't need this until Phase 2,
 // so you can comment this out for now if you would like.
@@ -186,22 +188,8 @@ describe("TASK T3: POST /budgets/:id/transactions", () => {
 		expect(response.body).to.have.property("error").that.is.a("string");
 	});
 
-	test("each kind of malformed body is a 400 (one test per kind - missing field)", async () => {
-		const response = await client.post("/budgets/work/transactions", { hour: 10, height: 1.5, phase: "first-quarter" });
-
-		// const {status, body} = ...
-
-		expect(response.status).to.equal(400);
-		expect(response.body).to.have.property("error").that.is.a("string");
-	});
-
 	test("each kind of malformed body is a 400 (one test per kind - wrong type)", async () => {
-		const response = await client.post("/budgets/work/transactions", {
-			day: "Tuesday",
-			hour: 10,
-			height: 1.5,
-			phase: "first-quarter",
-		});
+		const response = await client.post("/budgets/work/transactions", { body: "malformed" });
 
 		// const {status, body} = ...
 
@@ -209,57 +197,7 @@ describe("TASK T3: POST /budgets/:id/transactions", () => {
 		expect(response.body).to.have.property("error").that.is.a("string");
 	});
 
-	test("each kind of malformed body is a 400 (one test per kind - out of range)", async () => {
-		const response = await client.post("/budgets/work/transactions", {
-			day: 32,
-			hour: 10,
-			height: 1.5,
-			phase: "first-quarter",
-		});
-
-		// const {status, body} = ...
-
-		expect(response.status).to.equal(400);
-		expect(response.body).to.have.property("error").that.is.a("string");
-	});
-
-	test("each kind of malformed body is a 400 (one test per kind - not a whole number)", async () => {
-		const response = await client.post("/budgets/work/transactions", {
-			day: 29.5,
-			hour: 10,
-			height: 1.5,
-			phase: "first-quarter",
-		});
-
-		// const {status, body} = ...
-
-		expect(response.status).to.equal(400);
-		expect(response.body).to.have.property("error").that.is.a("string");
-	});
-
-	test("each kind of malformed body is a 400 (one test per kind - unknown phase)", async () => {
-		const response = await client.post("/budgets/work/transactions", { day: 29, hour: 10, height: 1.5, phase: "unknown" });
-
-		// const {status, body} = ...
-
-		expect(response.status).to.equal(400);
-		expect(response.body).to.have.property("error").that.is.a("string");
-	});
-
-	test("each kind of malformed body is a 400 (one test per kind - height above station's own maxHeight)", async () => {
-		const response = await client.post("/budgets/work/transactions", {
-			day: 29,
-			hour: 10,
-			height: 7,
-			phase: "first-quarter",
-		});
-
-		// const {status, body} = ...
-
-		expect(response.status).to.equal(400);
-		expect(response.body).to.have.property("error").that.is.a("string");
-	});
-
+	// No 409 because transactions can be in any order
 	// test("a transaction the model refuses is a 409", async () => {	
 	// 	const response = await client.post("/budgets/work/transactions", transaction("test", { day: -1, month: 1, year: 1 }, "Education", 50));
 
@@ -267,38 +205,8 @@ describe("TASK T3: POST /budgets/:id/transactions", () => {
 	// 	expect(response.body).to.throw("invalid transaction");
 	// });
 
-	test("the station is unchanged after a 400 and after a 409 - 400", async () => {
-		const response = await client.post("/budgets/work/transactions", {
-			day: 29,
-			hour: 10,
-			height: 7,
-			phase: "first-quarter",
-		});
-
-		const postresponse = await client.get("/budgets/work/transactions");
-
-		expect(postresponse.status).to.equal(200);
-		expect(postresponse.body).to.deep.equal([
-			transaction(
-				"work transaction 2",
-				{ day: 1, month: 1, year: 2026 },
-				"Income",
-				2000),
-			transaction(
-				"work transaction 1",
-				{ day: 28, month: 10, year: 2026 },
-				"Restaurants",
-				50),
-		]);
-	});
-
-	test("the station is unchanged after a 400 and after a 409 - 409", async () => {
-		const response = await client.post("/budgets/work/transactions", {
-			day: 3,
-			hour: 3,
-			height: 1,
-			phase: "full",
-		});
+	test("the station is unchanged after a 400 and after a 409", async () => {
+		const response = await client.post("/budgets/work/transactions", { body: "malformed" });
 
 		const postresponse = await client.get("/budgets/work/transactions");
 
@@ -319,13 +227,96 @@ describe("TASK T3: POST /budgets/:id/transactions", () => {
 
 	test("a missing transaction is a 404", async () => {
 		const response = await client.post("/budgets/nowhere/transactions", {
-			day: 1,
-			hour: 3,
-			height: 1,
-			phase: "full",
+			body: "malformed"
 		});
 
 		expect(response.status).to.equal(404);
 		expect(response.body).to.have.property("error").that.is.a("string");
 	});
+});
+
+describe("TASK T2: transactions survive a restart", () => {
+	// Each test is a sequence: record, restart, observe. This one is written
+	// for you; it fails until postTransaction saves the station and loadStation
+	// reads it back.
+	test("a recorded transaction is still there after client.restart()", async () => {
+		const next = transaction("test", { day: 1, month: 1, year: 1 }, "Income", 2000);
+		const posted = await client.post("/budgets/school/transactions", next);
+		expect(posted.status).to.equal(201);
+
+		await client.restart();
+
+		const response = await client.get("/budgets/school/transactions");
+		expect(response.status).to.equal(200);
+		expect(response.body).to.deep.equal([
+			next,
+			transaction(
+				"school transaction 2",
+				{ day: 9, month: 9, year: 2026 },
+				"Education",
+				100),
+			transaction(
+				"school transaction 1",
+				{ day: 28, month: 10, year: 2026 },
+				"Restaurants",
+				50),
+		]);
+	});
+
+	test("an out-of-order or malformed entry in the file does not get into the station", async () => {
+		const next = { bad: "body" };
+		const posted = await client.post("/budgets/work/transactions", next);
+		expect(posted.status).to.equal(400);
+
+		await client.restart();
+
+		const response = await client.get("/budgets/work/transactions");
+		expect(response.status).to.equal(200);
+		expect(response.body).to.deep.equal([
+			transaction(
+				"work transaction 2",
+				{ day: 1, month: 1, year: 2026 },
+				"Income",
+				2000),
+			transaction(
+				"work transaction 1",
+				{ day: 28, month: 10, year: 2026 },
+				"Restaurants",
+				50),
+		]);
+	});
+
+	test("valid, then invalid, then valid, both valid transactions should post", async () => {
+		const next = transaction("test", { day: 1, month: 1, year: 1 }, "Income", 2000);
+		const posted = await client.post("/budgets/work/transactions", next);
+		expect(posted.status).to.equal(201);
+
+		const next2 = { bad: "body" };
+		const posted2 = await client.post("/budgets/work/transactions", next2);
+		expect(posted2.status).to.equal(400);
+
+		const next3 = transaction("test2", { day: 30, month: 10, year: 2026 }, "Restaurants", 20);
+		const posted3 = await client.post("/budgets/work/transactions", next3);
+		expect(posted3.status).to.equal(201);
+
+		await client.restart();
+
+		const response = await client.get("/budgets/work/transactions");
+		expect(response.status).to.equal(200);
+		expect(response.body).to.deep.equal([
+			next,
+			transaction(
+				"work transaction 2",
+				{ day: 1, month: 1, year: 2026 },
+				"Income",
+				2000),
+			transaction(
+				"work transaction 1",
+				{ day: 28, month: 10, year: 2026 },
+				"Restaurants",
+				50),
+			next3,
+		]);
+	});
+
 });
