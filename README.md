@@ -98,7 +98,37 @@ What I changed: present information as categories, associate each transaction wi
 
 * Given I have a $20 transaction in the Restaurant category, $10 transaction in the Grocery category, and a $40 transaction in the Transportation category, when I open the file and one of the transactions is missing, unreadable, or hold values that would produce an error, then an error is reported, because that would break the budget invariant.
 
+### Story 7: Display a Pie Chart
+
+#### Statement
+
+> As someone who cannot visualize my budget through numbers, I want to be able to see the value of my income as green, expenses as black, and savings as yellow.
+
+#### Success Criteria
+
+* Given I have a saved budget file with a $100 transaction in the Income category, $25 transaction in the Grocery category, and a $25 transaction in the TFSA category, when I open that file, then I will see a pie chart that is half green, quarter black, and quarter yellow.
+
+#### Error Criteria
+
+* Given I have a $100 transaction in the Restaurant category, $100 transaction in the Grocery category, and a $100 transaction in the Transportation category, when I open the file and the Transportation transaction is malformed, then an error is reported, because that transaction should not be displayed.
+
+### Story 8: Display Banner Separators Between Sections
+
+#### Statement
+
+> As someone who wants to keep my page organized, I want to be able to see my income, expenses, and savings Transaction lists separated by large green banners that move according to how large the list is or if I have the Category drop down menus minimized or expanded.
+
+#### Success Criteria
+
+* Given I have a saved budget file with a $100 transaction in the Income category, $25 transaction in the Grocery category, and a $25 transaction in the TFSA category, when I open that file, then I will see a green banners separating the income, expenses, and savings Transaction lists.
+
+#### Error Criteria
+
+* Given I have a $100 transaction in the Restaurant category, $100 transaction in the Grocery category, and a $100 transaction in the Transportation category, when I open the file, add a transaction or expand a drop down menu inside either the income, expenses, or savings lists, and the green banners cannot change position, then an error is reported, because the green banners should change position accordingly.
+
 _________________________________________________________________
+
+# TEMPLATE
 
 # TITLE
 ## SubTitle!
