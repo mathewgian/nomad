@@ -62,4 +62,4 @@ Records one new transaction at a budget.
 
 ## Persistence
 
-Posts a recorded transaction if strictly the latest, and the client can trust the recorded transaction will survive a restart
+Posts a recorded transaction, and the client can trust the recorded transaction will survive a restart.
