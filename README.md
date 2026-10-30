@@ -128,10 +128,7 @@ What I changed: present information as categories, associate each transaction wi
 
 _________________________________________________________________
 
-# TITLE
-## SubTitle!
-
-This file is where you will capture details about your 210 project. 
+This file captures details about my 210 project. 
 
 ### Project Specification
 
