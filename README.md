@@ -128,8 +128,6 @@ What I changed: present information as categories, associate each transaction wi
 
 _________________________________________________________________
 
-# TEMPLATE
-
 # TITLE
 ## SubTitle!
 
