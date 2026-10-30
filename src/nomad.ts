@@ -210,7 +210,7 @@ export class Transaction {
     private amount: number = 0;
 
     public constructor(name: string, date: Date, category: Category, amount: number) {
-        if (0 > amount && 0 >= date.day && date.day > 31 && 0 >= date.month && date.month > 12 && 0 > date.year) {
+        if (0 > amount || 0 >= date.day || date.day > 31 || 0 >= date.month || date.month > 12 || 0 > date.year) {
             throw new Error("invalid transaction");
         }
         this.name = name;
@@ -260,8 +260,13 @@ export class Budget {
             transaction.transactionCategory === "Travel" ||
             transaction.transactionCategory === "Foreign Currency Transactions") {
             this.expenses.push(transaction);
-        } else {
+        } else if (
+            transaction.transactionCategory === "TFSA" ||
+            transaction.transactionCategory === "FHSA" ||
+            transaction.transactionCategory === "RRSP") {
             this.savings.push(transaction);
+        } else {
+            throw new Error("invalid transaction category")
         }
     }
 
@@ -312,4 +317,41 @@ export class Budget {
     public get savingsList(): Transaction[] {
         return this.savings;
     }
+}
+
+/**
+ * Whether `a` is strictly later than `b`, by year.
+ *
+ * @param {Transaction} a a reading
+ * @param {Transaction} b the reading to compare with
+ * @returns {boolean} true if a is later; false for the same day and hour
+ */
+function isLaterThan(a: Transaction, b: Transaction): boolean {
+	return compareChronologically(a, b) > 0;
+}
+
+/**
+ * Comparator for toSorted: earlier readings first, by year then month then day.
+ *
+ * @param {Transaction} a a reading
+ * @param {Transaction} b another reading
+ * @returns {number} negative if a is earlier, positive if later, 0 for the same day and hour
+ */
+function compareChronologically(a: Transaction, b: Transaction): number {
+	if (a.transactionDate !== b.transactionDate) {
+		return (
+            a.transactionDate.year - b.transactionDate.year || 
+            a.transactionDate.month - b.transactionDate.month);
+	}
+	return a.transactionDate.day - b.transactionDate.day;
+}
+
+/**
+ * The transactions in chronological order (by day, then hour), as a new array.
+ *
+ * @param {Transaction[]} readings the readings to sort; not modified
+ * @returns {Transaction[]} the sorted copy; readings with the same day and hour keep their order
+ */
+export function chronological(transactions: Transaction[]): Transaction[] {
+	return transactions.toSorted(compareChronologically);
 }
