@@ -54,7 +54,7 @@ What I changed: present information as categories, associate each transaction wi
 
 #### Error Criteria
 
-* Given I am selecting which transaction categories to view, when I try to set a category with no transactions, then the operation returns an error because there are no items to view.
+* Given I am selecting which transaction categories to view, when I try to set a category that does not exist, then the operation returns an error because no such category exists.
 
 ### Story 4: Filter spending by years
 
