@@ -137,8 +137,13 @@ export async function postTransaction(request: HttpRequest, service: BudgetServi
 		return unknownBudget(request.params.id);
 	}
 	const parsed = parseTransaction(request.body);
-	if (!parsed.ok) {
-		return fail(400, parsed.error);
+	try {
+		parsed;
+		if (!parsed.ok) {
+			return fail(400, parsed.error);
+		}
+	} catch (error) {
+		return fail(400, error instanceof Error ? error.message : String(error));
 	}
 	// try {
 	// 	parsed;

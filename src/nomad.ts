@@ -261,6 +261,7 @@ export class Budget {
             transaction.transactionCategory === "Foreign Currency Transactions") {
             this.expenses.push(transaction);
         } else if (
+            transaction.transactionCategory === "Savings" ||
             transaction.transactionCategory === "TFSA" ||
             transaction.transactionCategory === "FHSA" ||
             transaction.transactionCategory === "RRSP") {

@@ -36,18 +36,6 @@ Lists a budget's transactions, optionally for one day.
 | Success | `200` with a JSON array of transactions `{ "name": string, "date": Date, "category": Category, "amount": number }` in chronological order. With `day`, only that day's transactions; a valid day with no transactions gives an empty array, which is not an error. |
 | Failures | `404` when no budget has that id (checked first). |
 
-## `GET /budgets/:id/latest`
-
-The budget's most recent transaction.
-
-| | |
-|---|---|
-| Method | `GET` |
-| Path | `/budgets/:id/latest` |
-| Parameters | none |
-| Success | `200` with one transaction `{ "name": string, "date": Date, "category": Category, "amount": number }`. |
-| Failures | `404` when no budget has that id, and `404` when the budget has no transactions yet: there is no latest transaction to return. |
-
 ## `POST /budgets/:id/transactions`
 
 Records one new transaction at a budget.

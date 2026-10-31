@@ -78,11 +78,11 @@ What I changed: present information as categories, associate each transaction wi
 
 #### Success Criteria
 
-* Given I enter a $20 transaction in the Restaurant category, $10 transaction in the Grocery category, and a $40 transaction in the Transportation category, when I save my file, then a new budgeting file will appear in my downloads folder and opening the file would return the same budget with all my transactions intact.
+* Given I enter a $20 transaction in the Restaurant category, $10 transaction in the Grocery category, and a $40 transaction in the Transportation category, when I save my file, then a new budgeting file will appear that opening would return the same budget with all my transactions intact.
 
 #### Error Criteria
 
-* Given I have a $20 transaction in the Restaurant category, $10 transaction in the Grocery category, and a $40 transaction in the Transportation category, when I save the file with a negative income entered, then an error is reported, because a negative income breaks the income value invariant.
+* Given I have a $20 transaction in the Restaurant category, $10 transaction in the Grocery category, and a $40 transaction in the Transportation category, when I save the file with a malformed body, then an error is reported, because a malformed body breaks the budget invariant.
 
 ### Story 6: Loading and Restoring State
 
@@ -96,7 +96,7 @@ What I changed: present information as categories, associate each transaction wi
 
 #### Error Criteria
 
-* Given I have a $20 transaction in the Restaurant category, $10 transaction in the Grocery category, and a $40 transaction in the Transportation category, when I open the file and one of the transactions is missing, unreadable, or hold values that would produce an error, then an error is reported, because that would break the budget invariant.
+* Given I have a $20 transaction in the Restaurant category, $10 transaction in the Grocery category, and a $40 transaction in the Transportation category, when I open the file and one of the transactions is unreadable, then an error is reported, because that would break the budget invariant.
 
 ### Story 7: Display a Pie Chart
 

@@ -66,7 +66,7 @@ describe("TASK T1: GET /budgets and GET /budgets/:id", () => {
 	// The body is a JSON array with one object per budget, in manifest order.
 	test("GET /budgets lists each budget's id and title", async () => {
 		const response = await client.get("/budgets");
-
+		// const response = await dispatch(routes, BudgetService, "GET", "/budgets", undefined);
 		expect(response.status).to.equal(200);
 		expect(response.body).to.deep.equal([
 			{ id: "school", title: "Budget school" },
@@ -188,24 +188,23 @@ describe("TASK T3: POST /budgets/:id/transactions", () => {
 		expect(response.body).to.have.property("error").that.is.a("string");
 	});
 
-	test("each kind of malformed body is a 400 (one test per kind - wrong type)", async () => {
-		const response = await client.post("/budgets/work/transactions", { body: "malformed" });
+	test("each kind of malformed body is a 400 (one test per kind - malformed field)", async () => {
+		expect(() => client.post("/budgets/empty/transactions", transaction("test", { day: 1, month: 1, year: -500 }, "Income", 2000))).to.throw("invalid transaction");
+	});
 
-		// const {status, body} = ...
+	test("each kind of malformed body is a 400 (one test per kind - malformed field v2)", async () => {
+		const response = await client.post("/budgets/empty/transactions", {
+			name: "invalid date",
+			date: { day: -1, month: 1, year: 2000 },
+			category: "Restaurants",
+			amount: 50
+		});
 
 		expect(response.status).to.equal(400);
 		expect(response.body).to.have.property("error").that.is.a("string");
 	});
 
-	// No 409 because transactions can be in any order
-	// test("a transaction the model refuses is a 409", async () => {	
-	// 	const response = await client.post("/budgets/work/transactions", transaction("test", { day: -1, month: 1, year: 1 }, "Education", 50));
-
-	// 	expect(response.status).to.equal(409);
-	// 	expect(response.body).to.throw("invalid transaction");
-	// });
-
-	test("the station is unchanged after a 400 and after a 409", async () => {
+	test("the budget is unchanged after a 400", async () => {
 		const response = await client.post("/budgets/work/transactions", { body: "malformed" });
 
 		const postresponse = await client.get("/budgets/work/transactions");

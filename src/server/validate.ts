@@ -76,7 +76,7 @@ function dateOf(value: unknown): Date | undefined {
 	// const month = fields.month;
 	// const year = fields.year;
 	const { day, month, year } = fields;
-	if (typeof day!== "number" || typeof month !== "number" || typeof year !== "number") {
+	if (typeof day!== "number" || typeof month !== "number" || typeof year !== "number" || day < 1 || day > 31 || month < 1 || month > 12 || year < 0) {
 		return undefined;
 	}
 	return { day, month, year };
