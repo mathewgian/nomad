@@ -93,7 +93,7 @@ export function listBudgets(_request: HttpRequest, service: BudgetService): Http
 /**
  * GET /budgets/:id: one Budget's manifest entry.
  *
- * @param {HttpRequest} request `params.id` is the station id
+ * @param {HttpRequest} request `params.id` is the budget id
  * @param {TideService} service the service
  * @returns {HttpResponse} 200 with { id, title, region, meanLevel, maxHeight }; 404 for an unknown id
  */

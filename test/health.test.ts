@@ -90,9 +90,6 @@ describe("TASK T1: GET /budgets and GET /budgets/:id", () => {
 		const response = await client.get("/budgets/nowhere");
 
 		expect(response.status).to.equal(404);
-		// Add one more assertion here: what does every failure body carry?
-		// README.md, "Status Codes", says.
-		// expect(response.body).to.deep.equal({ error: "no route matches" });
 		expect(response.body).to.have.property("error").that.is.a("string");
 	});
 });
@@ -205,6 +202,18 @@ describe("TASK T3: POST /budgets/:id/transactions", () => {
 	});
 
 	test("each kind of malformed body is a 400 (one test per kind - malformed field v3)", async () => {
+		const response = await client.post("/budgets/empty/transactions", {
+			name: "invalid date",
+			date: { day: 1, month: 1, year: 2000 },
+			category: "Nowhere",
+			amount: 50
+		});
+
+		expect(response.status).to.equal(400);
+		expect(response.body).to.have.property("error").that.is.a("string");
+	});
+
+	test("each kind of malformed body is a 400 (one test per kind - malformed field v4)", async () => {
 		const response = await client.post("/budgets/empty/transactions", {
 			name: "invalid date",
 			date: { day: 1, month: 1, year: 2000 },
