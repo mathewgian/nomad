@@ -3,6 +3,8 @@ import { context } from "esbuild";
 import { startServer } from "./server/framework/server";
 import { routes } from "./server/routes";
 import { startService } from "./server/service";
+import { join } from "node:path";
+import { loadDataset } from "./server/dataset";
 
 /**
  * This file is only necessary for Phase 2 and Phase 3.
@@ -65,7 +67,8 @@ async function bundleFrontend(): Promise<boolean> {
 async function main(): Promise<void> {
 	try {
 		const port = Number(process.env.PORT ?? 3000);
-		const service = await startService();
+		const seeds = await loadDataset("data");
+		const service = await startService(seeds, join("data", "persisted"));
 		const bundling = await bundleFrontend();
 		startServer(routes, service, port, { staticDir: "public" });
 		process.stdout.write("Server: http://localhost:" + port + "/  (try /health)\n");
