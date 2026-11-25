@@ -13,7 +13,7 @@ import {
     // cashBalance,
     // filterYear,
     // filterCategory,
-} from "../src/nomad";
+} from "../src/server/model/nomad";
 
 // describe("makeBudget", () => {
 //     test(

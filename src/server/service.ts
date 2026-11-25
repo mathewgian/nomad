@@ -1,6 +1,6 @@
 import { access, mkdir } from "node:fs/promises";
 import { join } from "node:path";
-import { Budget, chronological, type Transaction } from "../nomad"
+import { Budget, chronological, type Transaction } from "./model/nomad"
 import { readJsonFile } from "./persistence";
 import { parseTransaction } from "./validate";
 

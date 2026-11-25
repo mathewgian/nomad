@@ -356,3 +356,9 @@ function compareChronologically(a: Transaction, b: Transaction): number {
 export function chronological(transactions: Transaction[]): Transaction[] {
 	return transactions.toSorted(compareChronologically);
 }
+
+// Phase 3:
+
+export type DaySummary = {
+    day: number;
+}

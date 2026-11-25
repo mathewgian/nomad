@@ -365,7 +365,7 @@ describe("TASK T3: POST /budgets/:id/transactions", () => {
 	});
 });
 
-describe("TASK T2: transactions survive a restart", () => {
+describe("TASK T4: transactions survive a restart", () => {
 	// Each test is a sequence: record, restart, observe. This one is written
 	// for you; it fails until postTransaction saves the station and loadStation
 	// reads it back.
@@ -508,6 +508,34 @@ describe("TASK T2: transactions survive a restart", () => {
 				"Restaurants",
 				50),
 			next3,
+		]);
+	});
+
+});
+
+describe("TASK T5: display a pie chart", () => {
+	test("a budget can display its transactions in a pie chart", async () => {
+		const next = transaction("test", { day: 1, month: 1, year: 1 }, "Income", 2000);
+		const service = await startService(testBudgets(), persistDir);
+		const posted = await dispatch(
+			routes,
+			service,
+			"POST",
+			"/budgets/empty/transactions",
+			next
+		);
+		expect(posted.status).to.equal(201);
+
+		const response = await dispatch(
+			routes,
+			service,
+			"GET",
+			"/budgets/empty/transactions",
+			undefined
+		);
+		expect(response.status).to.equal(200);
+		expect(response.body).to.deep.equal([
+			next
 		]);
 	});
 

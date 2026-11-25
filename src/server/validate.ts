@@ -1,5 +1,5 @@
 import type { Result } from "@ubccpsc/210-toolkit/core";
-import { Category, Budget, Transaction, Date } from "../nomad";
+import { Category, Budget, Transaction, Date } from "./model/nomad";
 import { INFINITY } from "chart.js/helpers";
 
 const CATEGORIES: Category[] = ["Income", "Restaurants", "Groceries", "Transportation", "Healthcare", "Education", "Household Expenses", "Personal Expenses", "Retail", "Entertainment & Recreation", "Travel", "Foreign Currency Transactions", "Savings", "TFSA", "FHSA", "RRSP"];
@@ -44,6 +44,8 @@ export function wholeNumberIn(value: unknown, name: string, min: number, max: nu
 	return checked;
 }
 
+// --- shape checking ----------------------------------------------------------
+// A JSON body is `unknown` until it is checked. These helpers check it.
 /**
  * The fields of a JSON object, or undefined if `body` is null, an array, or not an object.
  * The copy can be read without knowing its shape.
@@ -107,10 +109,6 @@ export function parseTransaction(body: unknown): Result<Transaction, string> {
 	if (fields === undefined) {
 		return { ok: false, error: "body must be a JSON object with name, date, category, and amount" };
 	}
-	// const category = phaseOf(fields.phase);
-	// if (phase === undefined) {
-	// 	return { ok: false, error: "phase must be one of " + PHASES.join(", ") };
-	// }
 	const name = fields.name;
 	if (typeof name !== "string" ) {
 		return { ok: false, error: "invalid transaction name" };
@@ -119,8 +117,6 @@ export function parseTransaction(body: unknown): Result<Transaction, string> {
 	if (date === undefined) {
 		return { ok: false, error: "invalid transaction date" };
 	}
-	// const newDate = new Date(date.year, date.month - 1, date.day);
-	const newDate = { day: date.day, month: date.month, year: date.year }
 	const category = categoryOf(fields.category);
 	if (category === undefined) {
 		return { ok: false, error: "category must be one of " + CATEGORIES.join(", ") };

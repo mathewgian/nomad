@@ -1,4 +1,4 @@
-<!doctype html>
+<!-- <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
@@ -9,4 +9,72 @@
 		<p>The server is running. Try <a href="health">/health</a>.</p>
 		<p>In Phase 3, replace this page with your own and add <code>src/browser.ts</code>. <code>pnpm start</code> bundles it into <code>app.js</code>.</p>
 	</body>
+</html> -->
+
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Watching the Tides</title>
+	<script>
+		// The page's URLs are relative, so its address must end with a slash; without one,
+		// the browser would look for styles.css and app.js one level up.
+		if (!location.pathname.endsWith("/")) {
+			location.replace(location.pathname + "/" + location.search + location.hash);
+		}
+	</script>
+	<!-- relative paths only: this page may be served under a path prefix -->
+	<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+	<header>
+		<h1>Watching the Tides</h1>
+		<p class="subtitle">Hourly water heights for tide stations along the BC coast.</p>
+	</header>
+
+	<main>
+		<!--
+			The page contract. Your tests, and the autograder's, find these
+			elements by their labels and ids, so keep the ids and label text.
+			Everything else about the page is yours to change.
+		-->
+		<section class="controls">
+			<div class="field">
+				<label for="station">Station</label>
+				<select id="station"></select>
+			</div>
+			<div class="day-controls" role="group" aria-label="Day">
+				<button id="previous-day" type="button" aria-label="Previous day">&lsaquo; Previous</button>
+				<button id="play" type="button">Play</button>
+				<button id="next-day" type="button" aria-label="Next day">Next &rsaquo;</button>
+			</div>
+		</section>
+
+		<section class="month">
+			<h2>Month at a glance</h2>
+			<div id="month" class="month-strip" role="group" aria-label="Month at a glance"></div>
+			<p class="month-key">Darker days have a bigger tidal range; <span class="extreme-key">orange borders</span>
+				mark the month's largest and smallest ranges, to within 5 cm. &#9679; new &nbsp; &#9680; first quarter
+				&nbsp; &#9675; full &nbsp; &#9681; last quarter</p>
+		</section>
+
+		<section class="chart">
+			<canvas id="tides" aria-label="Tide heights for the chosen day"></canvas>
+		</section>
+
+		<section class="turns">
+			<h2>High and low tides</h2>
+			<ol id="turns" class="day-list" aria-label="High and low tides"></ol>
+		</section>
+
+		<p id="message" class="message" role="status"></p>
+	</main>
+
+	<!-- built by `pnpm tsx src/start.ts` from src/browser.ts -->
+	<script src="app.js"></script>
+</body>
+
 </html>

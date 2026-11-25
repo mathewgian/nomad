@@ -1,7 +1,7 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { Category, Transaction, Budget, Date } from "../../nomad"
+import { Category, Transaction, Budget, Date } from "../model/nomad"
 import { routes } from "../routes";
 import { type BudgetSeed, startService, type BudgetService } from "../service";
 import { dispatch, type HttpResponse } from "./router";

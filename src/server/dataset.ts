@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { Transaction, type Category, type Date } from "../nomad";
+import { Transaction, type Category, type Date } from "./model/nomad";
 import type { BudgetInfo, BudgetSeed } from "./service";
 
 /**
