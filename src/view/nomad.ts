@@ -85,7 +85,11 @@ export function displayChart(
 			],
 		},
 		options: {
-			plugins: { title: { text: title, display: true } },
+			plugins: 
+			{ 
+				legend: { display: false },
+				title: { text: title, display: true } 
+			},
 		},
 	};
 }

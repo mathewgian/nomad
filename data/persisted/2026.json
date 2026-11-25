@@ -9,6 +9,16 @@
       },
       "category": "Income",
       "amount": 2000
+    },
+    {
+      "name": "test",
+      "date": {
+        "day": 1,
+        "month": 1,
+        "year": 2020
+      },
+      "category": "Income",
+      "amount": 2000
     }
   ],
   "expenses": [

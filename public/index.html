@@ -114,7 +114,41 @@
 		}
 
 		.summary-table {
-			max-width: 530px;
+			max-width: none;
+			height: 156px;
+			align-self: center;
+		}
+
+		.summary-layout {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			align-items: center;
+			height: 250px;
+		}
+
+		.summary-visual {
+			display: flex;
+			min-width: 0;
+			height: 250px;
+			flex-direction: column;
+			padding: 7px 12px;
+			border-right: 1px solid var(--grid);
+		}
+
+		.chart-frame {
+			position: relative;
+			min-height: 0;
+			flex: 1;
+		}
+
+		.summary-visual .day-controls {
+			gap: 6px;
+			margin: 0 0 3px;
+		}
+
+		.summary-visual .day-controls button {
+			padding: 4px 9px;
+			font-size: 12px;
 		}
 
 		.summary-table th,
@@ -207,27 +241,6 @@
 			color: #5f6368;
 		}
 
-		.daily-view {
-			margin: 26px 0 36px;
-			border: 1px solid #dadce0;
-			border-radius: 6px;
-		}
-
-		.daily-view summary {
-			padding: 13px 15px;
-			color: #5f6368;
-			cursor: pointer;
-			font-size: 13px;
-		}
-
-		.daily-content {
-			padding: 4px 16px 18px;
-		}
-
-		.daily-content h2 {
-			margin: 14px 0 8px;
-		}
-
 		.day-controls {
 			display: flex;
 			gap: 8px;
@@ -250,7 +263,8 @@
 		#tides {
 			display: block;
 			width: 100%;
-			max-height: 320px;
+			height: 205px !important;
+			max-height: 205px;
 		}
 
 		#turns {
@@ -260,7 +274,14 @@
 		}
 
 		#message {
-			min-height: 1em;
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			padding: 0;
+			margin: -1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+			white-space: nowrap;
 			color: #b3261e;
 			font-size: 12px;
 		}
@@ -300,6 +321,21 @@
 
 			.summary-table {
 				max-width: none;
+			}
+
+			.summary-layout {
+				grid-template-columns: minmax(0, 1fr);
+				height: auto;
+			}
+
+			.summary-visual {
+				height: 250px;
+				border-right: 0;
+				border-bottom: 1px solid var(--grid);
+			}
+
+			.summary-table {
+				height: 156px;
 			}
 
 			.summary-table th,
@@ -386,26 +422,42 @@
 
 		<section class="sheet-section" aria-labelledby="summary-title">
 			<h2 class="section-bar" id="summary-title">Summary</h2>
-			<table class="summary-table" aria-label="Budget summary">
-				<tbody>
-					<tr>
-						<th scope="row">Total Income</th>
-						<td></td>
-					</tr>
-					<tr>
-						<th scope="row">Total Expenses</th>
-						<td></td>
-					</tr>
-					<tr>
-						<th scope="row">Total Savings</th>
-						<td></td>
-					</tr>
-					<tr>
-						<th scope="row">Cash Balance</th>
-						<td></td>
-					</tr>
-				</tbody>
-			</table>
+			<div class="summary-layout">
+				<div class="summary-visual">
+					<div class="day-controls" role="group" aria-label="Day controls">
+						<button id="previous-day" type="button" aria-label="Previous day">Previous</button>
+						<button id="play" type="button">Play</button>
+						<button id="next-day" type="button" aria-label="Next day">Next</button>
+					</div>
+					<div class="chart-frame">
+						<canvas id="tides" aria-label="Budget pie chart"></canvas>
+						<span class="chart-legend-cover" aria-hidden="true"></span>
+					</div>
+				</div>
+				<table class="summary-table" aria-label="Budget summary">
+					<tbody>
+						<tr>
+							<th scope="row">Total Income</th>
+							<td></td>
+						</tr>
+						<tr>
+							<th scope="row">Total Expenses</th>
+							<td></td>
+						</tr>
+						<tr>
+							<th scope="row">Total Savings</th>
+							<td></td>
+						</tr>
+						<tr>
+							<th scope="row">Cash Balance</th>
+							<td></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<div id="month" class="visually-hidden" role="group" aria-label="Month at a glance"></div>
+			<ol id="turns" class="visually-hidden" aria-label="Day details"></ol>
+			<p id="message" role="status"></p>
 		</section>
 
 		<section class="sheet-section" aria-labelledby="income-title">
@@ -464,22 +516,6 @@
 				<tbody></tbody>
 			</table>
 		</section>
-
-		<details class="daily-view">
-			<summary>Daily view and chart controls</summary>
-			<div class="daily-content">
-				<div class="day-controls" role="group" aria-label="Day controls">
-					<button id="previous-day" type="button" aria-label="Previous day">Previous</button>
-					<button id="play" type="button">Play</button>
-					<button id="next-day" type="button" aria-label="Next day">Next</button>
-				</div>
-				<div id="month" class="visually-hidden" role="group" aria-label="Month at a glance"></div>
-				<canvas id="tides" aria-label="Budget chart"></canvas>
-				<h2>Day details</h2>
-				<ol id="turns" aria-label="Day details"></ol>
-				<p id="message" role="status"></p>
-			</div>
-		</details>
 
 		<button id="add-transaction-button" class="add-transaction-button" type="button"
 			aria-label="Add transaction">+</button>
