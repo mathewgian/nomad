@@ -1,21 +1,21 @@
 {
   "income": [
     {
-      "name": "Wage",
-      "date": {
-        "day": 12,
-        "month": 11,
-        "year": 2026
-      },
-      "category": "Income",
-      "amount": 2000
-    },
-    {
       "name": "test",
       "date": {
         "day": 1,
         "month": 1,
         "year": 2020
+      },
+      "category": "Income",
+      "amount": 2000
+    },
+    {
+      "name": "Wage",
+      "date": {
+        "day": 12,
+        "month": 11,
+        "year": 2026
       },
       "category": "Income",
       "amount": 2000
@@ -41,7 +41,28 @@
       },
       "category": "Restaurants",
       "amount": 20
+    },
+    {
+      "name": "EDC",
+      "date": {
+        "day": 23,
+        "month": 5,
+        "year": 2027
+      },
+      "category": "Entertainment & Recreation",
+      "amount": 890
     }
   ],
-  "savings": []
+  "savings": [
+    {
+      "name": "TFSA Contribution",
+      "date": {
+        "day": 1,
+        "month": 1,
+        "year": 2026
+      },
+      "category": "TFSA",
+      "amount": 7000
+    }
+  ]
 }

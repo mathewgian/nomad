@@ -237,7 +237,7 @@ export class Transaction {
 }
 
 /**
- * A valid budget
+ * 1. A valid budget containing three fields that stores three Transaction arrays: income, expenses, and savings
  *
  */
 export class Budget {

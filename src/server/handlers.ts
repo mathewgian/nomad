@@ -104,7 +104,11 @@ export function getTransactions(request: HttpRequest, service: BudgetService): H
 	if (entry === undefined) {
 		return unknownBudget(request.params.id);
 	}
-	const all = [...entry.budget.incomeList, ...entry.budget.savingsList, ...entry.budget.expensesList];
+	const all = [
+		...entry.budget.incomeList, 
+		...entry.budget.savingsList, 
+		...entry.budget.expensesList
+	]; // 2. the code that sends the Budget class fields to the API as a plain list of transactions
 	return respond(200, all);
 }
 

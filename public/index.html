@@ -180,15 +180,19 @@
 		}
 
 		.ledger col.name {
-			width: 64%;
+			width: 46%;
+		}
+
+		.ledger col.category {
+			width: 24%;
 		}
 
 		.ledger col.date {
-			width: 18%;
+			width: 15%;
 		}
 
 		.ledger col.amount {
-			width: 18%;
+			width: 15%;
 		}
 
 		.ledger th,
@@ -345,15 +349,19 @@
 			}
 
 			.ledger col.name {
-				width: 57%;
+				width: 36%;
+			}
+
+			.ledger col.category {
+				width: 25%;
 			}
 
 			.ledger col.date {
-				width: 20%;
+				width: 19%;
 			}
 
 			.ledger col.amount {
-				width: 23%;
+				width: 20%;
 			}
 
 			.ledger th,
@@ -431,26 +439,25 @@
 					</div>
 					<div class="chart-frame">
 						<canvas id="tides" aria-label="Budget pie chart"></canvas>
-						<span class="chart-legend-cover" aria-hidden="true"></span>
 					</div>
 				</div>
 				<table class="summary-table" aria-label="Budget summary">
 					<tbody>
 						<tr>
 							<th scope="row">Total Income</th>
-							<td></td>
+							<td id="total-income">—</td>
 						</tr>
 						<tr>
 							<th scope="row">Total Expenses</th>
-							<td></td>
+							<td id="total-expenses">—</td>
 						</tr>
 						<tr>
 							<th scope="row">Total Savings</th>
-							<td></td>
+							<td id="total-savings">—</td>
 						</tr>
 						<tr>
 							<th scope="row">Cash Balance</th>
-							<td></td>
+							<td id="cash-balance">—</td>
 						</tr>
 					</tbody>
 				</table>
@@ -461,59 +468,65 @@
 		</section>
 
 		<section class="sheet-section" aria-labelledby="income-title">
-			<h2 class="section-bar" id="income-title">Monthly Income</h2>
-			<table class="ledger" aria-label="Monthly income transactions">
+			<h2 class="section-bar" id="income-title">Income</h2>
+			<table class="ledger" aria-label="Income transactions">
 				<colgroup>
 					<col class="name">
+					<col class="category">
 					<col class="date">
 					<col class="amount">
 				</colgroup>
 				<thead>
 					<tr>
 						<th scope="col">Item</th>
+						<th scope="col">Category</th>
 						<th class="date" scope="col">Date</th>
 						<th class="amount" scope="col">Amount</th>
 					</tr>
 				</thead>
-				<tbody></tbody>
+				<tbody id="income-transactions"></tbody>
 			</table>
 		</section>
 
 		<section class="sheet-section" aria-labelledby="expenses-title">
-			<h2 class="section-bar" id="expenses-title">Monthly Expenses</h2>
-			<table class="ledger" aria-label="Monthly expenses">
+			<h2 class="section-bar" id="expenses-title">Expenses</h2>
+			<table class="ledger" aria-label="Expense transactions">
 				<colgroup>
 					<col class="name">
+					<col class="category">
 					<col class="date">
 					<col class="amount">
 				</colgroup>
 				<thead>
 					<tr>
 						<th scope="col">Item</th>
+						<th scope="col">Category</th>
 						<th class="date" scope="col">Date</th>
 						<th class="amount" scope="col">Amount</th>
 					</tr>
 				</thead>
-				<tbody></tbody>
+				<tbody id="expense-transactions"></tbody>
 			</table>
 		</section>
 
 		<section class="sheet-section" aria-labelledby="savings-title">
-			<h2 class="section-bar" id="savings-title">Monthly Savings</h2>
-			<table class="ledger" aria-label="Monthly savings">
+			<h2 class="section-bar" id="savings-title">Savings</h2>
+			<table class="ledger" aria-label="Savings transactions">
 				<colgroup>
 					<col class="name">
+					<col class="category">
 					<col class="date">
 					<col class="amount">
 				</colgroup>
 				<thead>
 					<tr>
 						<th scope="col">Item</th>
+						<th scope="col">Category</th>
 						<th class="date" scope="col">Date</th>
 						<th class="amount" scope="col">Amount</th>
 					</tr>
 				</thead>
-				<tbody></tbody>
+				<tbody id="savings-transactions"></tbody>
 			</table>
 		</section>
 
@@ -569,6 +582,102 @@
 		</dialog>
 	</main>
 	<script src="app.js"></script>
+	<script>
+		(() => {
+			const savingsCategories = new Set(["Savings", "TFSA", "FHSA", "RRSP"]);
+			const expenseCategories = new Set([
+				"Restaurants", "Groceries", "Transportation", "Healthcare", "Education",
+				"Household Expenses", "Personal Expenses", "Retail", "Entertainment & Recreation",
+				"Travel", "Foreign Currency Transactions",
+			]);
+			const money = new Intl.NumberFormat("en-CA", {
+				style: "currency",
+				currency: "CAD",
+			});
+
+			function showTotals(transactions) {
+				let income = 0;
+				let expenses = 0;
+				let savings = 0;
+				const incomeTransactions = [];
+				const expenseTransactions = [];
+				const savingsTransactions = [];
+
+				for (const transaction of transactions) {
+					const amount = Number(transaction.amount);
+					if (!Number.isFinite(amount)) continue;
+
+					if (transaction.category === "Income") {
+						income += amount;
+						incomeTransactions.push(transaction);
+					} else if (expenseCategories.has(transaction.category)) {
+						expenses += amount;
+						expenseTransactions.push(transaction);
+					} else if (savingsCategories.has(transaction.category)) {
+						savings += amount;
+						savingsTransactions.push(transaction);
+					}
+				}
+
+				function renderTransactions(bodyId, items) {
+					const body = document.getElementById(bodyId);
+					if (!body) return;
+					const ordered = [...items].sort((a, b) =>
+						a.date.year - b.date.year || a.date.month - b.date.month || a.date.day - b.date.day,
+					);
+					body.replaceChildren();
+
+					for (const transaction of ordered) {
+						const row = document.createElement("tr");
+						const date = transaction.date;
+						const values = [
+							transaction.name,
+							transaction.category,
+							`${String(date.day).padStart(2, "0")}/${String(date.month).padStart(2, "0")}/${date.year}`,
+							money.format(Number(transaction.amount)),
+						];
+						for (const value of values) {
+							const cell = document.createElement("td");
+							cell.textContent = String(value);
+							row.appendChild(cell);
+						}
+						row.lastElementChild.classList.add("amount");
+						row.children[2].classList.add("date");
+						body.appendChild(row);
+					}
+				}
+
+				renderTransactions("income-transactions", incomeTransactions);
+				renderTransactions("expense-transactions", expenseTransactions);
+				renderTransactions("savings-transactions", savingsTransactions);
+
+				document.querySelector("#total-income").textContent = money.format(income);
+				document.querySelector("#total-expenses").textContent = money.format(expenses);
+				document.querySelector("#total-savings").textContent = money.format(savings);
+				document.querySelector("#cash-balance").textContent = money.format(income - expenses - savings);
+			}
+
+			// Observe the dashboard's transaction-list requests so totals refresh after an add.
+			const browserFetch = window.fetch.bind(window);
+			window.fetch = async (input, init) => {
+				const response = await browserFetch(input, init);
+				const requestUrl = input instanceof Request ? input.url : String(input);
+				const requestMethod = init?.method ?? (input instanceof Request ? input.method : "GET");
+
+				if (response.ok && requestMethod.toUpperCase() === "GET" &&
+					requestUrl.includes("/transactions") && !requestUrl.includes("?day=")) {
+					try {
+						const transactions = await response.clone().json();
+						if (Array.isArray(transactions)) showTotals(transactions);
+					} catch {
+						// Leave the current totals in place if the response is not readable JSON.
+					}
+				}
+
+				return response;
+			};
+		})();
+	</script>
 </body>
 
 </html>
