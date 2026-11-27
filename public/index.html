@@ -264,6 +264,12 @@
 			background: #f8f9fa;
 		}
 
+		.day-controls #filter-button {
+			border-color: var(--sheet-green);
+			color: #188038;
+			font-weight: 500;
+		}
+
 		#tides {
 			display: block;
 			width: 100%;
@@ -397,22 +403,76 @@
 		}
 
 		#add-transaction-dialog form,
-		#add-transaction-dialog label {
+		#add-transaction-dialog label,
+		#filter-dialog form,
+		#filter-dialog label {
 			display: grid;
 			gap: 8px;
 		}
 
-		#add-transaction-dialog form {
+		#add-transaction-dialog form,
+		#filter-dialog form {
 			min-width: min(340px, 75vw);
 		}
 
-		#add-transaction-dialog label {
+		#add-transaction-dialog label,
+		#filter-dialog label {
 			margin: 12px 0;
 		}
 
 		#add-transaction-dialog input,
-		#add-transaction-dialog select {
+		#add-transaction-dialog select,
+		#filter-dialog select {
 			padding: 8px;
+		}
+
+		#filter-dialog {
+			width: min(560px, calc(100vw - 32px));
+			max-height: 85vh;
+			border: 1px solid #dadce0;
+			border-radius: 8px;
+		}
+
+		#filter-dialog::backdrop {
+			background: rgb(32 33 36 / 45%);
+		}
+
+		.filter-years {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 14px;
+		}
+
+		#filter-dialog fieldset {
+			margin: 12px 0;
+			padding: 12px;
+			border: 1px solid #dadce0;
+			border-radius: 4px;
+		}
+
+		.category-options {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 5px 14px;
+			max-height: 36vh;
+			overflow: auto;
+		}
+
+		.category-options label {
+			display: flex !important;
+			align-items: center;
+			gap: 8px;
+			margin: 2px 0 !important;
+		}
+
+		.category-options input {
+			margin: 0;
+		}
+
+		#filter-error {
+			min-height: 1.2em;
+			color: #b3261e;
+			font-size: 13px;
 		}
 
 		.dialog-actions {
@@ -432,10 +492,8 @@
 			<h2 class="section-bar" id="summary-title">Summary</h2>
 			<div class="summary-layout">
 				<div class="summary-visual">
-					<div class="day-controls" role="group" aria-label="Day controls">
-						<button id="previous-day" type="button" aria-label="Previous day">Previous</button>
-						<button id="play" type="button">Play</button>
-						<button id="next-day" type="button" aria-label="Next day">Next</button>
+					<div class="day-controls" role="group" aria-label="Budget filters">
+						<button id="filter-button" type="button">Filter</button>
 					</div>
 					<div class="chart-frame">
 						<canvas id="tides" aria-label="Budget pie chart"></canvas>
@@ -533,6 +591,30 @@
 		<button id="add-transaction-button" class="add-transaction-button" type="button"
 			aria-label="Add transaction">+</button>
 
+		<dialog id="filter-dialog">
+			<form id="filter-form">
+				<h2>Filter transactions</h2>
+				<div class="filter-years">
+					<label for="filter-from-year">From year
+						<select id="filter-from-year" required></select>
+					</label>
+					<label for="filter-to-year">Through year
+						<select id="filter-to-year" required></select>
+					</label>
+				</div>
+				<fieldset>
+					<legend>Categories</legend>
+					<div id="filter-categories" class="category-options"></div>
+				</fieldset>
+				<p id="filter-error" role="alert"></p>
+				<div class="dialog-actions">
+					<button id="cancel-filter" type="button">Cancel</button>
+					<button id="reset-filter" type="button">Show all</button>
+					<button type="submit">Apply filter</button>
+				</div>
+			</form>
+		</dialog>
+
 		<dialog id="add-transaction-dialog">
 			<form id="transaction-form">
 				<h2>Add transaction</h2>
@@ -590,9 +672,106 @@
 				"Household Expenses", "Personal Expenses", "Retail", "Entertainment & Recreation",
 				"Travel", "Foreign Currency Transactions",
 			]);
+			const allCategories = [
+				"Income", "Restaurants", "Groceries", "Transportation", "Healthcare", "Education",
+				"Household Expenses", "Personal Expenses", "Retail", "Entertainment & Recreation",
+				"Travel", "Foreign Currency Transactions", "Savings", "TFSA", "FHSA", "RRSP",
+			];
 			const money = new Intl.NumberFormat("en-CA", {
 				style: "currency",
 				currency: "CAD",
+			});
+			const filterDialog = document.querySelector("#filter-dialog");
+			const filterForm = document.querySelector("#filter-form");
+			const filterButton = document.querySelector("#filter-button");
+			const filterFromYear = document.querySelector("#filter-from-year");
+			const filterToYear = document.querySelector("#filter-to-year");
+			const filterCategories = document.querySelector("#filter-categories");
+			const filterError = document.querySelector("#filter-error");
+			const budgetPicker = document.querySelector("#budget");
+			let allTransactions = [];
+			let activeFilter = null;
+
+			function getAvailableYears(transactions) {
+				const years = [...new Set(transactions
+					.map((transaction) => Number(transaction.date?.year))
+					.filter((year) => Number.isInteger(year)))].sort((a, b) => a - b);
+				return years.length > 0 ? years : [new Date().getFullYear()];
+			}
+
+			function fillYearPicker(select, years, preferredYear) {
+				const oldValue = Number(select.value);
+				select.replaceChildren();
+				for (const year of years) {
+					const option = document.createElement("option");
+					option.value = String(year);
+					option.textContent = String(year);
+					select.appendChild(option);
+				}
+				select.value = String(years.includes(oldValue) ? oldValue : preferredYear);
+			}
+
+			function updateFilterOptions(transactions) {
+				const years = getAvailableYears(transactions);
+				fillYearPicker(filterFromYear, years, years[0]);
+				fillYearPicker(filterToYear, years, years[years.length - 1]);
+
+				const hadCategories = filterCategories.childElementCount > 0;
+				const previouslyChecked = new Set(
+					[...filterCategories.querySelectorAll("input:checked")].map((input) => input.value),
+				);
+				filterCategories.replaceChildren();
+				for (const category of allCategories) {
+					const label = document.createElement("label");
+					const checkbox = document.createElement("input");
+					checkbox.type = "checkbox";
+					checkbox.value = category;
+					checkbox.checked = hadCategories ? previouslyChecked.has(category) : true;
+					label.append(checkbox, document.createTextNode(category));
+					filterCategories.appendChild(label);
+				}
+			}
+
+			function filterTransactions(transactions) {
+				if (!activeFilter) return transactions;
+				return transactions.filter((transaction) => {
+					const year = Number(transaction.date?.year);
+					return year >= activeFilter.fromYear && year <= activeFilter.toYear &&
+						activeFilter.categories.has(transaction.category);
+				});
+			}
+
+			function reloadDashboard() {
+				budgetPicker.dispatchEvent(new Event("change", { bubbles: true }));
+			}
+
+			updateFilterOptions(allTransactions);
+			filterButton.addEventListener("click", () => filterDialog.showModal());
+			document.querySelector("#cancel-filter").addEventListener("click", () => filterDialog.close());
+			document.querySelector("#reset-filter").addEventListener("click", () => {
+				activeFilter = null;
+				const years = getAvailableYears(allTransactions);
+				fillYearPicker(filterFromYear, years, years[0]);
+				fillYearPicker(filterToYear, years, years[years.length - 1]);
+				filterCategories.querySelectorAll("input").forEach((checkbox) => { checkbox.checked = true; });
+				filterDialog.close();
+				reloadDashboard();
+			});
+			filterForm.addEventListener("submit", (event) => {
+				event.preventDefault();
+				const fromYear = Number(filterFromYear.value);
+				const toYear = Number(filterToYear.value);
+				if (fromYear > toYear) {
+					filterError.textContent = "The starting year must be before or equal to the ending year.";
+					return;
+				}
+				const categories = new Set(
+					[...filterCategories.querySelectorAll("input:checked")].map((checkbox) => checkbox.value),
+				);
+				activeFilter = { fromYear, toYear, categories };
+				filterError.textContent = "";
+				filterDialog.close();
+				reloadDashboard();
 			});
 
 			function showTotals(transactions) {
@@ -657,20 +836,30 @@
 				document.querySelector("#cash-balance").textContent = money.format(income - expenses - savings);
 			}
 
-			// Observe the dashboard's transaction-list requests so totals refresh after an add.
+			// Filter the dashboard's transaction responses and refresh totals and tables.
 			const browserFetch = window.fetch.bind(window);
 			window.fetch = async (input, init) => {
 				const response = await browserFetch(input, init);
 				const requestUrl = input instanceof Request ? input.url : String(input);
 				const requestMethod = init?.method ?? (input instanceof Request ? input.method : "GET");
 
-				if (response.ok && requestMethod.toUpperCase() === "GET" &&
-					requestUrl.includes("/transactions") && !requestUrl.includes("?day=")) {
+				if (response.ok && requestMethod.toUpperCase() === "GET" && requestUrl.includes("/transactions")) {
 					try {
 						const transactions = await response.clone().json();
-						if (Array.isArray(transactions)) showTotals(transactions);
+						if (!Array.isArray(transactions)) return response;
+						const isFullList = !requestUrl.includes("?day=");
+						if (isFullList) allTransactions = transactions;
+						if (isFullList) updateFilterOptions(allTransactions);
+						const visibleTransactions = filterTransactions(transactions);
+						if (isFullList) showTotals(visibleTransactions);
+						if (activeFilter) {
+							return new Response(JSON.stringify(visibleTransactions), {
+								status: response.status,
+								headers: { "Content-Type": "application/json" },
+							});
+						}
 					} catch {
-						// Leave the current totals in place if the response is not readable JSON.
+						// Keep the original response if it isn't a transaction list.
 					}
 				}
 

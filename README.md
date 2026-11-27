@@ -1,7 +1,7 @@
 # NOMAD
 ## An on-the-go budgeting app
 
-Budgeting tool designed for one hand.  Visualize your financial health in real time.  Easily add transactions to categories to see your spending habits.  The choice budgeting tool for on-the-go budgeters who don't want to plug in their bank accounts to track expenses but also don't want to open a spreadsheet all the time.
+Budgeting tool designed for one hand.  Visualize your financial health in real time.  Easily add transactions to categories to see your spending habits.  The choice budgeting tool for on-the-go budgeters who don't want to plug in their bank accounts to track expenses but also don't want to open a spreadsheet either.
 
 ## User Interview
 
@@ -74,15 +74,15 @@ What I changed: present information as categories, associate each transaction wi
 
 #### Statement
 
-> As someone who edits my budget frequently, I want to be able to save my budget as a downloadable file so I can return to my budget at a later time.
+> As someone who edits my budget frequently, I want my budget to save so I can return to my budget at a later time.
 
 #### Success Criteria
 
-* Given I enter a $20 transaction in the Restaurant category, $10 transaction in the Grocery category, and a $40 transaction in the Transportation category, when I save my file, then a new budgeting file will appear that opening would return the same budget with all my transactions intact.
+* Given I start with a blank budget, when I add a $20 transaction in the Restaurant category, $10 transaction in the Grocery category, and a $40 transaction in the Transportation category, then a new budgeting file will appear that opening Nomad again would return to with all my transactions intact.
 
 #### Error Criteria
 
-* Given I have a $20 transaction in the Restaurant category, $10 transaction in the Grocery category, and a $40 transaction in the Transportation category, when I save the file with a malformed body, then an error is reported, because a malformed body breaks the budget invariant.
+* Given I have a $20 transaction in the Restaurant category, $10 transaction in the Grocery category, and a $40 transaction in the Transportation category, when I return to that file and the body is malformed, then an error is reported, because a malformed body breaks the budget invariant.
 
 ### Story 6: Loading and Restoring State
 
@@ -92,7 +92,7 @@ What I changed: present information as categories, associate each transaction wi
 
 #### Success Criteria
 
-* Given I have a saved budget file with a $20 transaction in the Restaurant category, $10 transaction in the Grocery category, and a $40 transaction in the Transportation category, when I open that file, then all three transactions are still intact.
+* Given I have a saved budget file with a $20 transaction in the Restaurant category, $10 transaction in the Grocery category, and a $40 transaction in the Transportation category, when I close and re-open Nomad again, then all three transactions are still intact.
 
 #### Error Criteria
 
@@ -102,11 +102,11 @@ What I changed: present information as categories, associate each transaction wi
 
 #### Statement
 
-> As someone who cannot visualize my budget through numbers, I want to be able to see the value of my income as green, expenses as black, and savings as yellow.
+> As someone who cannot visualize my budget through numbers, I want to be able to see the value of my income, expense categories, and savings as pie chart slices.
 
 #### Success Criteria
 
-* Given I have a saved budget file with a $100 transaction in the Income category, $25 transaction in the Grocery category, and a $25 transaction in the TFSA category, when I open that file, then I will see a pie chart that is half green, quarter black, and quarter yellow.
+* Given I have a saved budget file with a $100 transaction in the Income category, $25 transaction in the Grocery category, and a $25 transaction in the TFSA category, when I open that file, then I will see a pie chart that has a $100 Income slice, $25 Grocery slice, and $25 TFSA slice.
 
 #### Error Criteria
 
@@ -116,15 +116,15 @@ What I changed: present information as categories, associate each transaction wi
 
 #### Statement
 
-> As someone who wants to keep my page organized, I want to be able to see my income, expenses, and savings Transaction lists separated by large green banners that move according to how large the list is or if I have the Category drop down menus minimized or expanded.
+> As someone who wants to keep my page organized, I want to be able to see my income, expenses, and savings Transaction lists separated by large green banners that move according to how large the list.
 
 #### Success Criteria
 
-* Given I have a saved budget file with a $100 transaction in the Income category, $25 transaction in the Grocery category, and a $25 transaction in the TFSA category, when I open that file, then I will see a green banners separating the income, expenses, and savings Transaction lists.
+* Given I have a saved budget file with a $100 transaction in the Income category, $25 transaction in the Grocery category, and a $25 transaction in the TFSA category, when I open that file, then I will see green banners separating the income, expenses, and savings Transaction lists.
 
 #### Error Criteria
 
-* Given I have a $100 transaction in the Restaurant category, $100 transaction in the Grocery category, and a $100 transaction in the Transportation category, when I open the file, add a transaction or expand a drop down menu inside either the income, expenses, or savings lists, and the green banners cannot change position, then an error is reported, because the green banners should change position accordingly.
+* Given I have a $100 transaction in the Restaurant category, $100 transaction in the Grocery category, and a $100 transaction in the Transportation category, when I open the file and add a transaction to the income, expenses, or savings lists, if the green banners cannot change position, then an error is reported, because the green banners should change position accordingly.
 
 _________________________________________________________________
 

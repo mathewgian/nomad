@@ -104,50 +104,12 @@ export function displayChart(
  * @param {Transaction[]} transactions
  * @returns {string}
  */
-export function chartTitle(budgetTitle: string, day: number, transactions: Transaction[]): string {
-	// TODO (TASK T1): "Port Alberni, day 17, full moon", taking the phase from
-	// the transactions. README.md T1 says what to do when there are none.
-	void budgetTitle;
-	void day;
-	void transactions;
-	// return ""; // stub
-	const ReadingsFromDay = transactions.filter((t: Transaction) => t.transactionDate.day === day);
-	if (ReadingsFromDay.length === 0) {
-		return budgetTitle + ", " + "day " + day;
-	}
-	return budgetTitle + ", " + "day " + day
+export function chartTitle(budgetTitle: string): string {
+	return budgetTitle;
 }
 
 /** The number of days in the month the budgets have transactions for. Provided. */
 export const LAST_DAY = 30;
-
-/**
- * TODO (TASK T1): Write this function's contract.
- *
- * @param {number} day
- * @param {number} step
- * @returns {number}
- */
-export function stepDay(day: number, step: number): number {
-	// TODO (TASK T1): the day `step` days away, wrapping around the month:
-	// after LAST_DAY comes 1, and before 1 comes LAST_DAY
-	void step;
-	// return day;
-	if (step > 0) {
-		if (day === 30) {
-			day = 0;
-		}
-		step = step - 1;
-		day = day + 1;
-	} else if (step < 0) {
-		if (day === 1) {
-			day = 31;
-		}
-		step = step + 1;
-		day = day - 1;
-	}
-	return day;
-}
 
 // /** One high or low tide: the hour it turns, and the height of the water then. Provided. */
 // export type TideTurn = {
