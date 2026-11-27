@@ -70,7 +70,9 @@
 		.budget-picker {
 			display: flex;
 			align-items: center;
+			justify-content: flex-end;
 			gap: 9px;
+			margin-bottom: 12px;
 			color: #5f6368;
 			font-size: 12px;
 		}
@@ -485,8 +487,10 @@
 
 <body>
 	<main class="workspace">
-		<label class="visually-hidden" for="budget">Budget</label>
-		<select class="visually-hidden" id="budget" aria-label="Budget"></select>
+		<div class="budget-picker">
+			<label for="budget">Budget</label>
+			<select id="budget" aria-label="Choose a budget"></select>
+		</div>
 
 		<section class="sheet-section" aria-labelledby="summary-title">
 			<h2 class="section-bar" id="summary-title">Summary</h2>
