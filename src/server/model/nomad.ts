@@ -321,17 +321,6 @@ export class Budget {
 }
 
 /**
- * Whether `a` is strictly later than `b`, by year.
- *
- * @param {Transaction} a a reading
- * @param {Transaction} b the reading to compare with
- * @returns {boolean} true if a is later; false for the same day and hour
- */
-function isLaterThan(a: Transaction, b: Transaction): boolean {
-	return compareChronologically(a, b) > 0;
-}
-
-/**
  * Comparator for toSorted: earlier readings first, by year then month then day.
  *
  * @param {Transaction} a a reading

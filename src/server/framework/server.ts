@@ -186,7 +186,7 @@ function send(response: ServerResponse, result: FileResponse | HttpResponse, cor
 		return;
 	}
 	response.setHeader("Content-Type", "application/json");
-	response.end(result.status === 204 ? undefined : JSON.stringify(result.body ?? null)); // 3. code that converts the plain list of transactions into JSON which is then sent to nomadApi.ts
+	response.end(result.status === 204 ? undefined : JSON.stringify(result.body ?? null)); // 3. code that converts the plain list of transactions from handlers.ts into JSON which is then sent to nomadApi.ts
 }
 
 /**

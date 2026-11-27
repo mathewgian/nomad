@@ -108,7 +108,7 @@ export function getTransactions(request: HttpRequest, service: BudgetService): H
 		...entry.budget.incomeList, 
 		...entry.budget.savingsList, 
 		...entry.budget.expensesList
-	]; // 2. the code that sends the Budget class fields to the API as a plain list of transactions
+	]; // 2. the code that sends the Budget class fields to server.ts as a plain list of transactions, eventually going through server.ts, nomadApi.ts, api.ts, and dashboard.ts to output to user
 	return respond(200, all);
 }
 

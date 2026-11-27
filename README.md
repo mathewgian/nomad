@@ -126,6 +126,44 @@ What I changed: present information as categories, associate each transaction wi
 
 * Given I have a $100 transaction in the Restaurant category, $100 transaction in the Grocery category, and a $100 transaction in the Transportation category, when I open the file and add a transaction to the income, expenses, or savings lists, if the green banners cannot change position, then an error is reported, because the green banners should change position accordingly.
 
+## Final Design
+
+### Main Classes
+
+#### Budget
+* Holds 3 private fields of type Transaction[]: income, expenses, and savings
+* addTransaction: adds a Transaction to income, expenses, or savings depending on what Category type the Transaction has, else throw an error if Category is invalid
+* sumTransaction: takes a Transaction[] and returns the sum of all transaction.transactionAmount inside the Transaction[]
+* cashBalance: Sum of transactionAmount of income - sum of transactionAmount of expenses - sum of transactionAmount of savings
+* filterYear: filters all Transaction[] occuring fromYear to toYear
+* filterCategory: filters all Transaction[] within a specific category
+
+#### Transaction
+* Holds 4 private fields: name: string, date: Date (custom made), category: Category (custom made), amount: number
+* INVARIANT:
+* Precondition:
+* amount >= 0
+* 0 >= date.day || date.day > 31 || 0 >= date.month || date.month > 12 || 0 > date.year
+* Postcondition:
+* a valid Transaction
+
+### Strengths
+
+* Minimal class setup: Transaction goes into a field in Budget without methods of its own, Budget handles sorting of Transaction instances with its own methods
+
+* Clean, modern UI: pie chart allows users to visualize the state of their Budget class while reacting to additional Transaction instances by adjusting banner locations as needed
+
+### Areas of improvement
+
+* Entire page body is replaced with error message if startup fails.  Code can be modified to be put inside #message in Dashboard instead so users can continue interacting with the program after startup failure.
+
+* Cancel button in addTransaction dialog window does not work.  Users can still dismiss the dialog window by pressing the Escape key.  This can be resolved by connecting the pre-existing cancel button in index.html with a field/constructor/addEventListener that programs the addTransaction dialog window to disappear or return to the Dashboard. 
+
+* "Total Income", "Total Expenses", "Total Savings", and "Cash Balance" are aggregated in index.html instead of Dashboard.showBudget().  Moving implementation into the showBudget() method then having index.html wire that value onto the frontend would allow for greater implementation freedom.
+
+* Filtering by year and category is done in index.html instead of Dashboard.showBudget().  Moving implementation into the showBudget() method then having index.html wire that value onto the frontend would allow for greater implementation freedom.
+
+
 _________________________________________________________________
 
 This file captures details about my 210 project. 
