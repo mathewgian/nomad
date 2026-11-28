@@ -51,6 +51,26 @@
       },
       "category": "Entertainment & Recreation",
       "amount": 890
+    },
+    {
+      "name": "Savio Volpe",
+      "date": {
+        "day": 5,
+        "month": 6,
+        "year": 2026
+      },
+      "category": "Restaurants",
+      "amount": 50
+    },
+    {
+      "name": "Savio Volpe",
+      "date": {
+        "day": 5,
+        "month": 6,
+        "year": 2026
+      },
+      "category": "Restaurants",
+      "amount": 50
     }
   ],
   "savings": [

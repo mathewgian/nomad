@@ -22,7 +22,7 @@ What I changed: present information as categories, associate each transaction wi
 
 #### Success Criteria
 
-* Given I enter $500 on restaurants, $100 on groceries, and $100 on transportation, when I want to see how much I have spent in a category, I have a way to see the transaction amounts added up for that category.
+* Given I enter $500 on restaurants, $100 on groceries, and $100 on transportation, when I want to see how much I have spent in a category, I have a way to see those transactions listed by category.
 
 #### Error Criteria
 
