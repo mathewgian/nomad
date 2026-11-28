@@ -163,6 +163,10 @@ What I changed: present information as categories, associate each transaction wi
 
 * Filtering by year and category is done in index.html instead of Dashboard.showBudget().  Moving implementation into the showBudget() method then having index.html wire that value onto the frontend would allow for greater implementation freedom.
 
+## Demo Video
+
+https://youtu.be/DSPXszVwWU8
+
 
 _________________________________________________________________
 
