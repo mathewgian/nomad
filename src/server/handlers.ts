@@ -13,43 +13,43 @@ import { parseTransaction } from "./validate";
 // 	return respond(200, { ok: true, service: service.name });
 // }
 
-/**
- * Parses a required query parameter as a finite number. Checks no range.
- *
- * @param {string | undefined} text the raw value, such as `request.query.minHeight`; undefined if absent
- * @param {string} name the parameter's name, used only in the error message
- * @returns {Result<number, string>} the number, or "<name> is required" or
- *   "<name> must be a number, got '<text>'"
- */
-function numberParam(text: string | undefined, name: string): Result<number, string> {
-	if (text === undefined || text === "") {
-		return { ok: false, error: name + " is required" };
-	}
-	const value = Number(text);
-	if (!Number.isFinite(value)) {
-		return { ok: false, error: name + " must be a number, got '" + text + "'" };
-	}
-	return { ok: true, value: value };
-}
+// /**
+//  * Parses a required query parameter as a finite number. Checks no range.
+//  *
+//  * @param {string | undefined} text the raw value, such as `request.query.minHeight`; undefined if absent
+//  * @param {string} name the parameter's name, used only in the error message
+//  * @returns {Result<number, string>} the number, or "<name> is required" or
+//  *   "<name> must be a number, got '<text>'"
+//  */
+// function numberParam(text: string | undefined, name: string): Result<number, string> {
+// 	if (text === undefined || text === "") {
+// 		return { ok: false, error: name + " is required" };
+// 	}
+// 	const value = Number(text);
+// 	if (!Number.isFinite(value)) {
+// 		return { ok: false, error: name + " must be a number, got '" + text + "'" };
+// 	}
+// 	return { ok: true, value: value };
+// }
 
-/**
- * Parses a required query parameter as a whole number. Checks no range.
- *
- * @param {string | undefined} text the raw value, such as `request.query.minHours`; undefined if absent
- * @param {string} name the parameter's name, used only in the error message
- * @returns {Result<number, string>} the number, numberParam's error, or
- *   "<name> must be a whole number, got '<text>'"
- */
-function wholeNumberParam(text: string | undefined, name: string): Result<number, string> {
-	const parsed = numberParam(text, name);
-	if (!parsed.ok) {
-		return parsed;
-	}
-	if (!Number.isInteger(parsed.value)) {
-		return { ok: false, error: name + " must be a whole number, got '" + text + "'" };
-	}
-	return parsed;
-}
+// /**
+//  * Parses a required query parameter as a whole number. Checks no range.
+//  *
+//  * @param {string | undefined} text the raw value, such as `request.query.minHours`; undefined if absent
+//  * @param {string} name the parameter's name, used only in the error message
+//  * @returns {Result<number, string>} the number, numberParam's error, or
+//  *   "<name> must be a whole number, got '<text>'"
+//  */
+// function wholeNumberParam(text: string | undefined, name: string): Result<number, string> {
+// 	const parsed = numberParam(text, name);
+// 	if (!parsed.ok) {
+// 		return parsed;
+// 	}
+// 	if (!Number.isInteger(parsed.value)) {
+// 		return { ok: false, error: name + " must be a whole number, got '" + text + "'" };
+// 	}
+// 	return parsed;
+// }
 
 /**
  * The 404 for an id no file has.
@@ -108,7 +108,7 @@ export function getTransactions(request: HttpRequest, service: BudgetService): H
 		...entry.budget.incomeList, 
 		...entry.budget.savingsList, 
 		...entry.budget.expensesList
-	]; // 2. the code that sends the Budget class fields to server.ts as a plain list of transactions, eventually going through server.ts, nomadApi.ts, api.ts, and dashboard.ts to output to user
+	]; // Explainer_2. the code that sends the Budget class fields to server.ts as a plain list of transactions, eventually going through server.ts, nomadApi.ts, api.ts, and dashboard.ts to output to user
 	return respond(200, all);
 }
 
@@ -141,12 +141,12 @@ export async function postTransaction(request: HttpRequest, service: BudgetServi
 	// 	const message = error instanceof Error ? error.message : String(error);
 	// 	return fail(400, message);
 	// }
-	const recorded = entry.budget.addTransaction(parsed.value);
+	
 	// if (!recorded.ok) {
 	// 	return fail(409, recorded.error);
 	// }
 	try {
-		recorded;
+		entry.budget.addTransaction(parsed.value);
 	} catch (error) {
 		return fail(409, error instanceof Error ? error.message : String(error));
 	}

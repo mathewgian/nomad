@@ -9,14 +9,6 @@ import { Result } from "@ubccpsc/210-toolkit/core";
 //     amount: number;
 // }
 
-export type Date = {
-    day: number;
-    month: number;
-    year: number;
-}
-
-export type Category = "Income" | "Restaurants" | "Groceries" | "Transportation" | "Healthcare" | "Education" | "Household Expenses" | "Personal Expenses" | "Retail" | "Entertainment & Recreation" | "Travel" | "Foreign Currency Transactions" | "Savings" | "TFSA" | "FHSA" | "RRSP";
-
 // export type Budget = {
 //     income: Transaction[];
 //     expenses: Transaction[];
@@ -193,6 +185,14 @@ export type Category = "Income" | "Restaurants" | "Groceries" | "Transportation"
 
 // Phase 2:
 
+export type Date = {
+    day: number;
+    month: number;
+    year: number;
+}
+
+export type Category = "Income" | "Restaurants" | "Groceries" | "Transportation" | "Healthcare" | "Education" | "Household Expenses" | "Personal Expenses" | "Retail" | "Entertainment & Recreation" | "Travel" | "Foreign Currency Transactions" | "Savings" | "TFSA" | "FHSA" | "RRSP";
+
 /**
  * A valid transaction that can be added to the budget
  * 
@@ -219,25 +219,25 @@ export class Transaction {
         this.amount = amount;
     }
 
-    public get transactionName(): string {
-        return this.name;
+    public getName(): string {
+        return this.name.slice();
     }
 
-    public get transactionDate(): Date {
+    public getDate(): Date {
         return this.date;
     }
 
-    public get transactionCategory(): Category {
+    public getCategory(): Category {
         return this.category;
     }
 
-    public get transactionAmount(): number {
+    public getAmount(): number {
         return this.amount;
     }
 }
 
 /**
- * 1. A valid budget containing three fields that stores three Transaction arrays: income, expenses, and savings
+ * Explainer_1. A valid budget containing three fields that stores three Transaction arrays: income, expenses, and savings
  *
  */
 export class Budget {
@@ -246,25 +246,25 @@ export class Budget {
     private savings: Transaction[] = [];
 
     public addTransaction(transaction: Transaction): void {
-        if (transaction.transactionCategory === "Income") {
+        if (transaction.getCategory() === "Income") {
             this.income.push(transaction);
         } else if (
-            transaction.transactionCategory === "Restaurants" || transaction.transactionCategory === "Groceries" ||
-            transaction.transactionCategory === "Transportation" ||
-            transaction.transactionCategory === "Healthcare" ||
-            transaction.transactionCategory === "Education" ||
-            transaction.transactionCategory === "Household Expenses" ||
-            transaction.transactionCategory === "Personal Expenses" ||
-            transaction.transactionCategory === "Retail" ||
-            transaction.transactionCategory === "Entertainment & Recreation" ||
-            transaction.transactionCategory === "Travel" ||
-            transaction.transactionCategory === "Foreign Currency Transactions") {
+            transaction.getCategory() === "Restaurants" || transaction.getCategory() === "Groceries" ||
+            transaction.getCategory() === "Transportation" ||
+            transaction.getCategory() === "Healthcare" ||
+            transaction.getCategory() === "Education" ||
+            transaction.getCategory() === "Household Expenses" ||
+            transaction.getCategory() === "Personal Expenses" ||
+            transaction.getCategory() === "Retail" ||
+            transaction.getCategory() === "Entertainment & Recreation" ||
+            transaction.getCategory() === "Travel" ||
+            transaction.getCategory() === "Foreign Currency Transactions") {
             this.expenses.push(transaction);
         } else if (
-            transaction.transactionCategory === "Savings" ||
-            transaction.transactionCategory === "TFSA" ||
-            transaction.transactionCategory === "FHSA" ||
-            transaction.transactionCategory === "RRSP") {
+            transaction.getCategory() === "Savings" ||
+            transaction.getCategory() === "TFSA" ||
+            transaction.getCategory() === "FHSA" ||
+            transaction.getCategory() === "RRSP") {
             this.savings.push(transaction);
         } else {
             throw new Error("invalid transaction category")
@@ -273,7 +273,7 @@ export class Budget {
 
     public sumTransactions(transactions: Transaction[]): number { // sumIncome, sumExpenses, sumSavings can call this, and amend sumTransactions to use Category as a parameter
         const sumTransactions: number | undefined = transactions
-            .reduce((sum: number, transaction: Transaction) => sum + transaction.transactionAmount, 0);
+            .reduce((sum: number, transaction: Transaction) => sum + transaction.getAmount(), 0);
 
         if (sumTransactions === undefined) {
             return 0
@@ -293,17 +293,17 @@ export class Budget {
             throw new Error("fromYear needs to be before toYear");
         } else {
             return transactions
-                .filter((transaction: Transaction) => transaction.transactionDate.year >= fromYear.year && transaction.transactionDate.year <= toYear.year)
+                .filter((transaction: Transaction) => transaction.getDate().year >= fromYear.year && transaction.getDate().year <= toYear.year)
 
         }
     }
 
     public filterCategory(transactions: Transaction[], category: Category): Transaction[] {
-        if (transactions.filter((transaction: Transaction) => transaction.transactionCategory === category).length === 0) {
+        if (transactions.filter((transaction: Transaction) => transaction.getCategory() === category).length === 0) {
             throw new Error("no items");
         } else {
             return transactions
-                .filter((transaction: Transaction) => transaction.transactionCategory === category)
+                .filter((transaction: Transaction) => transaction.getCategory() === category)
         }
     }
 
@@ -328,12 +328,12 @@ export class Budget {
  * @returns {number} negative if a is earlier, positive if later, 0 for the same day and hour
  */
 function compareChronologically(a: Transaction, b: Transaction): number {
-	if (a.transactionDate !== b.transactionDate) {
+	if (a.getDate() !== b.getDate()) {
 		return (
-            a.transactionDate.year - b.transactionDate.year || 
-            a.transactionDate.month - b.transactionDate.month);
+            a.getDate().year - b.getDate().year || 
+            a.getDate().month - b.getDate().month);
 	}
-	return a.transactionDate.day - b.transactionDate.day;
+	return a.getDate().day - b.getDate().day;
 }
 
 /**

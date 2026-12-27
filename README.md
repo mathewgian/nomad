@@ -133,8 +133,8 @@ What I changed: present information as categories, associate each transaction wi
 #### Budget
 * Holds 3 private fields of type Transaction[]: income, expenses, and savings
 * addTransaction: adds a Transaction to income, expenses, or savings depending on what Category type the Transaction has, else throw an error if Category is invalid
-* sumTransaction: takes a Transaction[] and returns the sum of all transaction.transactionAmount inside the Transaction[]
-* cashBalance: Sum of transactionAmount of income - sum of transactionAmount of expenses - sum of transactionAmount of savings
+* sumTransaction: takes a Transaction[] and returns the sum of all transaction.getAmount() inside the Transaction[]
+* cashBalance: Sum of getAmount() of income - sum of getAmount() of expenses - sum of getAmount() of savings
 * filterYear: filters all Transaction[] occuring fromYear to toYear
 * filterCategory: filters all Transaction[] within a specific category
 
@@ -162,6 +162,8 @@ What I changed: present information as categories, associate each transaction wi
 * "Total Income", "Total Expenses", "Total Savings", and "Cash Balance" are aggregated in index.html instead of Dashboard.showBudget().  Moving implementation into the showBudget() method then having index.html wire that value onto the frontend would allow for greater implementation freedom.
 
 * Filtering by year and category is done in index.html instead of Dashboard.showBudget().  Moving implementation into the showBudget() method then having index.html wire that value onto the frontend would allow for greater implementation freedom.
+
+* Budget method addTransaction uses type tags to push Transactions into the appropriate Budget fields.  We could have a strategy that makes a Transaction interface mandate a addTransaction method which IncomeTransaction, ExpenseTransaction, and SavingsTransaction implements, and addTransaction in each pushes a new Transaction into their Transaction fields.  Budget addTransaction can then have a Transaction[] field.  An alternative improvement could also be categoryGroups constant which uses a Record<Category, BudgetField> type to set each Category with a key indicating which BudgetField it belongs to.
 
 ## Demo Video
 

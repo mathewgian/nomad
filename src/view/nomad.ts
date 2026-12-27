@@ -51,16 +51,16 @@ export function displayChart(
 	title: string,
 ): ChartConfiguration<"pie", number[], string> {
 	const income = transactions
-    .filter((t: Transaction) => t.transactionCategory === "Income")
-    .reduce((sum: number, t: Transaction) => sum + t.transactionAmount, 0);
+    .filter((t: Transaction) => t.getCategory() === "Income")
+    .reduce((sum: number, t: Transaction) => sum + t.getAmount(), 0);
 
     const amountsByCategory = new Map<string, number>();
     for (const transaction of transactions) {
-        if (transaction.transactionCategory === "Income")
+        if (transaction.getCategory() === "Income")
             continue;
-        const category = transaction.transactionCategory;
+        const category = transaction.getCategory();
         amountsByCategory.set(
-            category, (amountsByCategory.get(category) ?? 0) + transaction.transactionAmount
+            category, (amountsByCategory.get(category) ?? 0) + transaction.getAmount()
         );
     }
 

@@ -12,10 +12,10 @@ import type { BudgetSeed } from "./server/service";
  *
  * Three things the tests need:
  *
- * - FakeTideApi, a TideApi that answers from memory, for testing the
+ * - FakeNomadApi, a NomadApi that answers from memory, for testing the
  *   dashboard without HTTP. It records every call and can be told to fail.
  * - a `fetch` that answers like the real service without a network, for
- *   testing HttpTideApi. The fake runs the tide service in-process on
+ *   testing HttpNomadApi. The fake runs the Nomad service in-process on
  *   stations the test supplies and records every URL it is asked for.
  * - the page's HTML, so a test can put it into a document.
  */
@@ -34,7 +34,7 @@ export type FakeService = {
 };
 
 /**
- * Starts the tide service in-process on `budgets` and wraps it as a fetch function. Only GET is
+ * Starts the Nomad service in-process on `budgets` and wraps it as a fetch function. Only GET is
  * supported, which is all the dashboard uses.
  *
  * @param {BudgetSeed[]} budgets the budgets to serve
@@ -164,13 +164,13 @@ export class FakeNomadApi implements NomadApi {
 			return Promise.resolve({ ok: false, error: seed });
 		}
 		const transactions = seed.transactions
-			.filter((transaction: Transaction): boolean => day === undefined || transaction.transactionDate.day === day)
+			.filter((transaction: Transaction): boolean => day === undefined || transaction.getDate().day === day)
 			.map((t: Transaction) => new Transaction(
-			t.transactionName,
-			{ ...t.transactionDate },
-			t.transactionCategory,
-			t.transactionAmount,))
-			.sort((a: Transaction, b: Transaction): number => (a.transactionDate.day !== b.transactionDate.day ? a.transactionDate.month - b.transactionDate.month : a.transactionDate.year - b.transactionDate.year));
+			t.getName(),
+			{ ...t.getDate() },
+			t.getCategory(),
+			t.getAmount(),))
+			.sort((a: Transaction, b: Transaction): number => (a.getDate().day !== b.getDate().day ? a.getDate().month - b.getDate().month : a.getDate().year - b.getDate().year));
 		return Promise.resolve({ ok: true, value: transactions });
 	}
 
@@ -188,10 +188,10 @@ export class FakeNomadApi implements NomadApi {
 		}
 
 		const saved = new Transaction(
-			transaction.transactionName,
-			{ ...transaction.transactionDate },
-			transaction.transactionCategory,
-			transaction.transactionAmount,
+			transaction.getName(),
+			{ ...transaction.getDate() },
+			transaction.getCategory(),
+			transaction.getAmount(),
 		);
 		seed.transactions.push(saved);
 		return Promise.resolve({
