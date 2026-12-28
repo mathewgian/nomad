@@ -193,6 +193,27 @@ export type Date = {
 
 export type Category = "Income" | "Restaurants" | "Groceries" | "Transportation" | "Healthcare" | "Education" | "Household Expenses" | "Personal Expenses" | "Retail" | "Entertainment & Recreation" | "Travel" | "Foreign Currency Transactions" | "Savings" | "TFSA" | "FHSA" | "RRSP";
 
+export type Bucket = "income" | "expenses" | "savings";
+
+const categoryBucket = new Map<Category, Bucket>([
+    ["Income", "income"],
+    ["Restaurants", "expenses"],
+    ["Groceries", "expenses"],
+    ["Transportation", "expenses"],
+    ["Healthcare", "expenses"],
+    ["Education", "expenses"],
+    ["Household Expenses", "expenses"],
+    ["Personal Expenses", "expenses"],
+    ["Retail", "expenses"],
+    ["Entertainment & Recreation", "expenses"],
+    ["Travel", "expenses"],
+    ["Foreign Currency Transactions", "expenses"],
+    ["Savings", "savings"],
+    ["TFSA", "savings"],
+    ["FHSA", "savings"],
+    ["RRSP", "savings"],
+]);
+
 /**
  * A valid transaction that can be added to the budget
  * 
@@ -246,28 +267,17 @@ export class Budget {
     private savings: Transaction[] = [];
 
     public addTransaction(transaction: Transaction): void {
-        if (transaction.getCategory() === "Income") {
+        const bucket = categoryBucket.get(transaction.getCategory());
+        // transaction category is the key, get returns the value of the key
+        if (bucket === undefined) {
+            throw new Error("invalid transaction category");
+        }
+        if (bucket === "income") {
             this.income.push(transaction);
-        } else if (
-            transaction.getCategory() === "Restaurants" || transaction.getCategory() === "Groceries" ||
-            transaction.getCategory() === "Transportation" ||
-            transaction.getCategory() === "Healthcare" ||
-            transaction.getCategory() === "Education" ||
-            transaction.getCategory() === "Household Expenses" ||
-            transaction.getCategory() === "Personal Expenses" ||
-            transaction.getCategory() === "Retail" ||
-            transaction.getCategory() === "Entertainment & Recreation" ||
-            transaction.getCategory() === "Travel" ||
-            transaction.getCategory() === "Foreign Currency Transactions") {
+        } else if (bucket === "expenses") {
             this.expenses.push(transaction);
-        } else if (
-            transaction.getCategory() === "Savings" ||
-            transaction.getCategory() === "TFSA" ||
-            transaction.getCategory() === "FHSA" ||
-            transaction.getCategory() === "RRSP") {
-            this.savings.push(transaction);
         } else {
-            throw new Error("invalid transaction category")
+            this.savings.push(transaction);
         }
     }
 
