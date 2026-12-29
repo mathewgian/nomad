@@ -126,25 +126,12 @@ export async function postTransaction(request: HttpRequest, service: BudgetServi
 	if (entry === undefined) {
 		return unknownBudget(request.params.id);
 	}
+
 	const parsed = parseTransaction(request.body);
-	try {
-		parsed;
-		if (!parsed.ok) {
-			return fail(400, parsed.error);
-		}
-	} catch (error) {
-		return fail(400, error instanceof Error ? error.message : String(error));
+	if (parsed.ok === false) {
+		return fail(400, parsed.error);
 	}
-	// try {
-	// 	parsed;
-	// } catch (error) {
-	// 	const message = error instanceof Error ? error.message : String(error);
-	// 	return fail(400, message);
-	// }
 	
-	// if (!recorded.ok) {
-	// 	return fail(409, recorded.error);
-	// }
 	try {
 		entry.budget.addTransaction(parsed.value);
 	} catch (error) {

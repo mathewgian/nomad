@@ -165,6 +165,8 @@ What I changed: present information as categories, associate each transaction wi
 
 * Budget method addTransaction uses type tags to push Transactions into the appropriate Budget fields.  We could have a strategy that makes a Transaction interface mandate a addTransaction method which IncomeTransaction, ExpenseTransaction, and SavingsTransaction implements, and addTransaction in each pushes a new Transaction into their Transaction fields.  Budget addTransaction can then have a Transaction[] field.  An alternative improvement could also be categoryGroups constant which uses a Record<Category, BudgetField> type to set each Category with a key indicating which BudgetField it belongs to.
 
+* BudgetSummary and BudgetDetails are redundant and are in the process of being consolidated into BudgetSummary
+
 ## Demo Video
 
 https://youtu.be/DSPXszVwWU8

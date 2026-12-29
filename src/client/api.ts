@@ -1,6 +1,5 @@
 import type { Result } from "@ubccpsc/210-toolkit/core";
 import { Category, Transaction, Date } from "../server/model/nomad";
-import { request } from "node:http";
 
 /**
  *
@@ -33,23 +32,22 @@ export type BudgetDetails = {
 	title: string;
 };
 
-const CATEGORIES: Category[] = ["Income", "Restaurants", "Groceries", "Transportation", "Healthcare", "Education", "Household Expenses", "Personal Expenses", "Retail", "Entertainment & Recreation", "Travel", "Foreign Currency Transactions", "Savings", "TFSA", "FHSA", "RRSP"];
-
 // --- shape checking ----------------------------------------------------------
 // A JSON body is `unknown` until it is checked. These helpers check it.
 
 /**
  * The fields of a JSON object.
  *
- * @param {unknown} value a parsed JSON value
- * @returns {Record<string, unknown> | undefined} a shallow copy of its fields, or undefined if value
+ * @param {unknown} raw a parsed JSON value
+ * @returns {Result<Record<string, unknown>, string>} a shallow copy of its fields, or undefined if value
  *   is null, an array, or not an object
  */
-function fieldsOf(value: unknown): Record<string, unknown> | undefined {
-	if (typeof value !== "object" || value === null || Array.isArray(value)) {
-		return undefined;
+export function fieldsOf(raw: unknown): Result<Record<string, unknown>, string> {
+	if (typeof raw !== "object" || raw === null || Array.isArray(raw)) {
+		return { ok: false, error: "response body is not an object or is null" };
 	}
-	return Object.fromEntries(Object.entries(value));
+	const fields: {[key: string]: unknown} = raw as {[key: string]: unknown};
+	return { ok: true, value: fields };
 }
 
 /**
@@ -59,7 +57,7 @@ function fieldsOf(value: unknown): Record<string, unknown> | undefined {
  * @param {string} name the field to read
  * @returns {Result<string, string>} the string, or "expected a string for <name>"
  */
-function stringField(fields: Record<string, unknown>, name: string): Result<string, string> {
+export function stringField(fields: Record<string, unknown>, name: string): Result<string, string> {
 	const value = fields[name];
 	if (typeof value !== "string") {
 		return { ok: false, error: "expected a string for " + name };
@@ -72,9 +70,9 @@ function stringField(fields: Record<string, unknown>, name: string): Result<stri
  *
  * @param {Record<string, unknown>} fields an object's fields
  * @param {string} name the field to read
- * @returns {Result<number, string>} the number, or "expected a number for <name>"
+ * @returns {Result<string, string>} the number, or "expected a number for <name>"
  */
-function numberField(fields: Record<string, unknown>, name: string): Result<number, string> {
+export function numberField(fields: Record<string, unknown>, name: string): Result<number, string> {
 	const value = fields[name];
 	if (typeof value !== "number" || Number.isFinite(value) === false) {
 		return { ok: false, error: "expected a number for " + name };
@@ -83,71 +81,110 @@ function numberField(fields: Record<string, unknown>, name: string): Result<numb
 }
 
 /**
- * `value` as a Date, if it is one.
+ * `raw` as a Date, if it is one.
  *
- * @param {unknown} value the value to check
- * @returns {Date | undefined} the phase, or undefined
+ * @param {unknown} raw the value to check
+ * @returns {Result<Date, string>} the phase, or undefined
  */
-function dateOf(value: unknown): Date | undefined {
-	if (typeof value !== "object" || value === null) {
-		return undefined;
-	};
-	const fields = value as Record<string, unknown>;
-	// const day = fields.day;
-	// const month = fields.month;
-	// const year = fields.year;
-	const { day, month, year } = fields;
-	if (typeof day !== "number" || typeof month !== "number" || typeof year !== "number" || day < 1 || day > 31 || month < 1 || month > 12 || year < 0) {
-		return undefined;
+export function rawToDate(raw: unknown): Result<Date, string> {
+	const fields = fieldsOf(raw);
+	if (fields.ok === false) {
+		return fields;
 	}
-	return { day, month, year };
+
+	const day = numberField(fields.value, "day");
+	if (day.ok === false) {
+		return day;
+	}
+
+	const month = numberField(fields.value, "month");
+	if (month.ok === false) {
+		return month;
+	}
+
+	const year = numberField(fields.value, "year");
+	if (year.ok === false) {
+		return year;
+	}
+
+	return { 
+		ok: true,
+		value: { 
+			day: day.value,
+			month: month.value,
+			year: year.value
+		}
+	};
 }
 
 /**
- * `value` as a Category, if it is one.
+ * `raw` as a Category, if it is one.
  *
- * @param {unknown} value the value to check
+ * @param {unknown} raw the value to check
  * @returns {Category | undefined} the phase, or undefined
  */
-function categoryOf(value: unknown): Category | undefined {
-	return CATEGORIES.find((category: Category): boolean => category === value);
+export function rawToCategory(raw: unknown): Result<Category, string> {
+	const fields = fieldsOf(raw);
+	if (fields.ok === false) {
+		return fields;
+	}
+
+	const category = stringField(fields.value, "category");
+	if (category.ok === false) {
+		return category;
+	}
+
+	const known: string[] = ["Income", "Restaurants", "Groceries", "Transportation", "Healthcare", "Education", "Household Expenses", "Personal Expenses", "Retail", "Entertainment & Recreation", "Travel", "Foreign Currency Transactions", "Savings", "TFSA", "FHSA", "RRSP"];
+	if (known.includes(category.value) === false) {
+		return { ok: false, error: "category extracted was not found in known Transaction categories" };
+	}
+
+	return { ok: true, value: category.value as Category }
 }
 
 /**
  * Checks that a value is a BudgetSummary.
  *
- * @param {unknown} value one entry of the GET /budgets body
+ * @param {unknown} raw one entry of the GET /budgets body
  * @returns {Result<BudgetSummary, string>} the summary, or "expected a budget object" or the
  *   first bad field's error
  */
-function toBudgetSummary(value: unknown): Result<BudgetSummary, string> {
-	const fields = fieldsOf(value);
-	if (fields === undefined) {
-		return { ok: false, error: "expected a budget object" };
+export function rawToBudgetSummary(raw: unknown): Result<BudgetSummary, string> {
+	const fields = fieldsOf(raw);
+	if (fields.ok === false) {
+		return fields;
 	}
-	const id = stringField(fields, "id");
-	const title = stringField(fields, "title");
+
+	const id = stringField(fields.value, "id");
 	if (id.ok === false) {
 		return id;
 	}
+
+	const title = stringField(fields.value, "title");
 	if (title.ok === false) {
 		return title;
 	}
-	return { ok: true, value: { id: id.value, title: title.value } };
+
+	return { 
+		ok: true, 
+		value: { 
+			id: id.value, 
+			title: title.value 
+		} 
+	};
 }
 
 /**
  * Checks that a value is a BudgetDetails.
  *
- * @param {unknown} value the GET /budgets/:id body
+ * @param {unknown} raw the GET /budgets/:id body
  * @returns {Result<BudgetDetails, string>} the details, or "expected a budget object" or the
  *   error for meanLevel or maxHeight
  */
-function toBudgetDetails(value: unknown): Result<BudgetDetails, string> {
-	const summary = toBudgetSummary(value);
-	const fields = fieldsOf(value);
-	if (summary.ok === false || fields === undefined) {
-		return { ok: false, error: "expected a budget object" };
+export function rawToBudgetDetails(raw: unknown): Result<BudgetDetails, string> {
+	const summary = rawToBudgetSummary(raw);
+	if (summary.ok === false) {
+		return summary;
 	}
 	return {
 		ok: true,
@@ -161,32 +198,40 @@ function toBudgetDetails(value: unknown): Result<BudgetDetails, string> {
 /**
  * Checks that a value is a Transaction. Only the types are checked, not the ranges.
  *
- * @param {unknown} value one transaction from a response body
+ * @param {unknown} raw one transaction from a response body
  * @returns {Result<Transaction, string>} the transaction, or "expected a transaction object", the first
  *   bad number's error, or "expected a moon phase for phase"
  */
-export function toTransaction(value: unknown): Result<Transaction, string> {
-	const fields = fieldsOf(value);
-	if (fields === undefined) {
-		return { ok: false, error: "expected a transaction object" };
+export function rawToTransaction(raw: unknown): Result<Transaction, string> {
+	const fields = fieldsOf(raw);
+	if (fields.ok === false) {
+		return fields;
 	}
-	const name = stringField(fields, "name");
-	const date = dateOf(fields.date);
-	const category = categoryOf(fields.category);
-	const amount = numberField(fields, "amount");
+
+	const name = stringField(fields.value, "name");
 	if (name.ok === false) {
 		return name;
 	}
-	if (date === undefined) {
-		return { ok: false, error: "expected a date for date" };
+
+	const date = rawToDate(fields.value.date); // rawToDate() expects a date object with day, month, and year, so fields.value.date is the right argument.
+	if (date.ok === false) {
+		return date;
 	}
-	if (category === undefined) {
-		return { ok: false, error: "expected a category for category" };
+
+	const category = rawToCategory(fields.value); // rawToCategory() expects an object with a category field. Passing fields.value.category gave it just the string "Income", which it rejected as not being an object. Passing fields.value lets it read the category field from the whole transaction.
+	if (category.ok === false) {
+		return category;
 	}
+
+	const amount = numberField(fields.value, "amount");
 	if (amount.ok === false) {
 		return amount;
 	}
-	return { ok: true, value: new Transaction(name.value, date, category, amount.value) };
+
+	return { 
+		ok: true, 
+		value: new Transaction(name.value, date.value, category.value, amount.value) 
+	};
 }
 
 /**
@@ -199,8 +244,8 @@ export function toTransaction(value: unknown): Result<Transaction, string> {
  */
 function toList<T>(value: unknown, toItem: (item: unknown) => Result<T, string>): Result<T[], string> {
 	if (Array.isArray(value) === false) {
-		return { ok: false, error: "expected a list" };
-	}
+		return { ok: false, error: "response body is not a list" }
+	};
 	const items: T[] = [];
 	for (const element of value as unknown[]) {
 		const item = toItem(element);
@@ -237,10 +282,10 @@ async function bodyOf(response: Response): Promise<unknown> {
  */
 function failureMessage(status: number, body: unknown): string {
 	const fields = fieldsOf(body);
-	if (fields !== undefined && typeof fields.error === "string") {
-		return fields.error;
+	if (fields.ok && typeof fields.value.error === "string") {
+		return fields.value.error;
 	}
-	return "the tide service answered with status " + status;
+	return "the Budget service answered with status " + status;
 }
 
 /**
@@ -303,9 +348,10 @@ export async function postJson(
 export async function getBudgets(fetchLike: FetchLike): Promise<Result<BudgetSummary[], string>> {
 	const body = await getJson(fetchLike, "budgets");
 	if (body.ok === false) {
-		return body;
+		return { ok: false, error: body.error }
 	}
-	return toList(body.value, toBudgetSummary);
+
+	return toList(body.value, rawToBudgetSummary);
 }
 
 /**
@@ -319,9 +365,9 @@ export async function getBudgets(fetchLike: FetchLike): Promise<Result<BudgetSum
 export async function getBudget(fetchLike: FetchLike, id: string): Promise<Result<BudgetDetails, string>> {
 	const body = await getJson(fetchLike, "budgets/" + encodeURIComponent(id));
 	if (body.ok === false) {
-		return body;
+		return { ok: false, error: body.error };
 	}
-	return toBudgetDetails(body.value);
+	return rawToBudgetDetails(body.value);
 }
 
 /**
@@ -341,13 +387,11 @@ export async function getTransactions(
 	const query = day === undefined ? "" : "?day=" + encodeURIComponent(String(day));
 	const body = await getJson(fetchLike, "budgets/" + encodeURIComponent(id) + "/transactions" + query);
 	if (body.ok === false) {
-		return body;
+		return { ok: false, error: body.error }
 	}
-	return toList(body.value, toTransaction);
+	return toList(body.value, rawToTransaction);
 	// Explainer_5. sends the fetched transactions JSON body by id and day from nomadApi.ts and sends it to dashboard.ts showBudget()
 }
-
-/* GENAI DISCLOSURE: Start Code Generated by [GPT Luna 6] on [24 November 2026] */
 
 export async function addTransaction(
 	fetchLike: FetchLike,
@@ -365,8 +409,8 @@ export async function addTransaction(
 		}
 	);
 
-	if (body.ok === false) return body;
-	return toTransaction(body.value);
+	if (body.ok === false) {
+		return { ok: false, error: body.error }
+	}
+	return rawToTransaction(body.value);
 }
-
-/* GENAI DISCLOSURE: End Code Generated by [GPT Luna 6] on [24 November 2026] */

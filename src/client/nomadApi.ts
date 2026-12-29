@@ -1,6 +1,6 @@
 import type { Result } from "@ubccpsc/210-toolkit/core";
 import type { Transaction } from "../server/model/nomad";
-import { getTransactions, getBudget, getBudgets, FetchLike, BudgetDetails, BudgetSummary, addTransaction as postBudgetTransaction, postJson, toTransaction } from "./api";
+import { getTransactions, getBudget, getBudgets, FetchLike, BudgetDetails, BudgetSummary, addTransaction as postBudgetTransaction, postJson, rawToTransaction } from "./api";
 
 /**
  * Everything the dashboard asks of the service. The dashboard depends on this contract, not

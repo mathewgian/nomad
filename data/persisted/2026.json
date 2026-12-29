@@ -19,9 +19,209 @@
       },
       "category": "Income",
       "amount": 2000
+    },
+    {
+      "name": "Breakeven test",
+      "date": {
+        "day": 29,
+        "month": 12,
+        "year": 2026
+      },
+      "category": "Income",
+      "amount": 5000
+    },
+    {
+      "name": "Breakeven test",
+      "date": {
+        "day": 29,
+        "month": 12,
+        "year": 2026
+      },
+      "category": "Income",
+      "amount": 5000
+    },
+    {
+      "name": "Breakeven test",
+      "date": {
+        "day": 29,
+        "month": 12,
+        "year": 2026
+      },
+      "category": "Income",
+      "amount": 5000
+    },
+    {
+      "name": "Breakeven test",
+      "date": {
+        "day": 29,
+        "month": 12,
+        "year": 2026
+      },
+      "category": "Income",
+      "amount": 5000
+    },
+    {
+      "name": "Breakeven test",
+      "date": {
+        "day": 29,
+        "month": 12,
+        "year": 2026
+      },
+      "category": "Income",
+      "amount": 5000
+    },
+    {
+      "name": "Breakeven test",
+      "date": {
+        "day": 29,
+        "month": 12,
+        "year": 2026
+      },
+      "category": "Income",
+      "amount": 5000
+    },
+    {
+      "name": "Breakeven test",
+      "date": {
+        "day": 29,
+        "month": 12,
+        "year": 2026
+      },
+      "category": "Income",
+      "amount": 5000
+    },
+    {
+      "name": "Breakeven test",
+      "date": {
+        "day": 29,
+        "month": 12,
+        "year": 2026
+      },
+      "category": "Income",
+      "amount": 5000
+    },
+    {
+      "name": "Breakeven test",
+      "date": {
+        "day": 29,
+        "month": 12,
+        "year": 2026
+      },
+      "category": "Income",
+      "amount": 5000
+    },
+    {
+      "name": "Breakeven test",
+      "date": {
+        "day": 29,
+        "month": 12,
+        "year": 2026
+      },
+      "category": "Income",
+      "amount": 5000
+    },
+    {
+      "name": "Breakeven test",
+      "date": {
+        "day": 29,
+        "month": 12,
+        "year": 2026
+      },
+      "category": "Income",
+      "amount": 5000
+    },
+    {
+      "name": "Breakeven test",
+      "date": {
+        "day": 29,
+        "month": 12,
+        "year": 2026
+      },
+      "category": "Income",
+      "amount": 5000
+    },
+    {
+      "name": "Breakeven test",
+      "date": {
+        "day": 29,
+        "month": 12,
+        "year": 2026
+      },
+      "category": "Income",
+      "amount": 5000
+    },
+    {
+      "name": "Breakeven test",
+      "date": {
+        "day": 29,
+        "month": 12,
+        "year": 2026
+      },
+      "category": "Income",
+      "amount": 5000
+    },
+    {
+      "name": "Breakeven test",
+      "date": {
+        "day": 29,
+        "month": 12,
+        "year": 2026
+      },
+      "category": "Income",
+      "amount": 5000
+    },
+    {
+      "name": "Breakeven test",
+      "date": {
+        "day": 29,
+        "month": 12,
+        "year": 2026
+      },
+      "category": "Income",
+      "amount": 5000
+    },
+    {
+      "name": "Breakeven test",
+      "date": {
+        "day": 29,
+        "month": 12,
+        "year": 2026
+      },
+      "category": "Income",
+      "amount": 5000
+    },
+    {
+      "name": "TestTransaction",
+      "date": {
+        "day": 30,
+        "month": 12,
+        "year": 2026
+      },
+      "category": "Income",
+      "amount": 5000
     }
   ],
   "expenses": [
+    {
+      "name": "Savio Volpe",
+      "date": {
+        "day": 5,
+        "month": 6,
+        "year": 2026
+      },
+      "category": "Restaurants",
+      "amount": 50
+    },
+    {
+      "name": "Savio Volpe",
+      "date": {
+        "day": 5,
+        "month": 6,
+        "year": 2026
+      },
+      "category": "Restaurants",
+      "amount": 50
+    },
     {
       "name": "Savio Volpe",
       "date": {
@@ -53,24 +253,14 @@
       "amount": 890
     },
     {
-      "name": "Savio Volpe",
+      "name": "Chevrolet Corvette",
       "date": {
-        "day": 5,
-        "month": 6,
+        "day": 28,
+        "month": 12,
         "year": 2026
       },
-      "category": "Restaurants",
-      "amount": 50
-    },
-    {
-      "name": "Savio Volpe",
-      "date": {
-        "day": 5,
-        "month": 6,
-        "year": 2026
-      },
-      "category": "Restaurants",
-      "amount": 50
+      "category": "Transportation",
+      "amount": 85941
     }
   ],
   "savings": [
