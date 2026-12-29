@@ -9,6 +9,12 @@ import { HttpNomadApi } from "./client/nomadApi";
  */
 wire(document, new HttpNomadApi((url: string, init?: RequestInit): Promise<Response> => fetch(url, init))).catch(
 	(error: unknown): void => {
-		document.body.textContent = "The dashboard could not start: " + String(error);
+		const message = document.querySelector<HTMLElement>("#message");
+
+		if (message !== null) {
+			message.textContent = "The dashboard could not start: " + String(error); // puts error message inside #message
+		} else {
+			document.body.textContent = "The dashboard could not start: " + String(error); // fallback in case #message is null
+		}
 	},
 );

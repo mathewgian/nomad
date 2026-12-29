@@ -199,6 +199,16 @@
       },
       "category": "Income",
       "amount": 5000
+    },
+    {
+      "name": "test",
+      "date": {
+        "day": 1,
+        "month": 1,
+        "year": 2000
+      },
+      "category": "Income",
+      "amount": 20
     }
   ],
   "expenses": [
@@ -243,16 +253,6 @@
       "amount": 20
     },
     {
-      "name": "EDC",
-      "date": {
-        "day": 23,
-        "month": 5,
-        "year": 2027
-      },
-      "category": "Entertainment & Recreation",
-      "amount": 890
-    },
-    {
       "name": "Chevrolet Corvette",
       "date": {
         "day": 28,
@@ -261,6 +261,16 @@
       },
       "category": "Transportation",
       "amount": 85941
+    },
+    {
+      "name": "EDC",
+      "date": {
+        "day": 23,
+        "month": 5,
+        "year": 2027
+      },
+      "category": "Entertainment & Recreation",
+      "amount": 890
     }
   ],
   "savings": [

@@ -155,17 +155,12 @@ What I changed: present information as categories, associate each transaction wi
 
 ### Areas of improvement
 
-* Entire page body is replaced with error message if startup fails.  Code can be modified to be put inside #message in Dashboard instead so users can continue interacting with the program after startup failure.
-
 * Cancel button in addTransaction dialog window does not work.  Users can still dismiss the dialog window by pressing the Escape key.  This can be resolved by connecting the pre-existing cancel button in index.html with a field/constructor/addEventListener that programs the addTransaction dialog window to disappear or return to the Dashboard. 
 
 * "Total Income", "Total Expenses", "Total Savings", and "Cash Balance" are aggregated in index.html instead of Dashboard.showBudget().  Moving implementation into the showBudget() method then having index.html wire that value onto the frontend would allow for greater implementation freedom.
 
 * Filtering by year and category is done in index.html instead of Dashboard.showBudget().  Moving implementation into the showBudget() method then having index.html wire that value onto the frontend would allow for greater implementation freedom.
 
-* Budget method addTransaction uses type tags to push Transactions into the appropriate Budget fields.  We could have a strategy that makes a Transaction interface mandate a addTransaction method which IncomeTransaction, ExpenseTransaction, and SavingsTransaction implements, and addTransaction in each pushes a new Transaction into their Transaction fields.  Budget addTransaction can then have a Transaction[] field.  An alternative improvement could also be categoryGroups constant which uses a Record<Category, BudgetField> type to set each Category with a key indicating which BudgetField it belongs to.
-
-* BudgetSummary and BudgetDetails are redundant and are in the process of being consolidated into BudgetSummary
 
 ## Demo Video
 
