@@ -13,44 +13,6 @@ import { parseTransaction } from "./validate";
 // 	return respond(200, { ok: true, service: service.name });
 // }
 
-// /**
-//  * Parses a required query parameter as a finite number. Checks no range.
-//  *
-//  * @param {string | undefined} text the raw value, such as `request.query.minHeight`; undefined if absent
-//  * @param {string} name the parameter's name, used only in the error message
-//  * @returns {Result<number, string>} the number, or "<name> is required" or
-//  *   "<name> must be a number, got '<text>'"
-//  */
-// function numberParam(text: string | undefined, name: string): Result<number, string> {
-// 	if (text === undefined || text === "") {
-// 		return { ok: false, error: name + " is required" };
-// 	}
-// 	const value = Number(text);
-// 	if (!Number.isFinite(value)) {
-// 		return { ok: false, error: name + " must be a number, got '" + text + "'" };
-// 	}
-// 	return { ok: true, value: value };
-// }
-
-// /**
-//  * Parses a required query parameter as a whole number. Checks no range.
-//  *
-//  * @param {string | undefined} text the raw value, such as `request.query.minHours`; undefined if absent
-//  * @param {string} name the parameter's name, used only in the error message
-//  * @returns {Result<number, string>} the number, numberParam's error, or
-//  *   "<name> must be a whole number, got '<text>'"
-//  */
-// function wholeNumberParam(text: string | undefined, name: string): Result<number, string> {
-// 	const parsed = numberParam(text, name);
-// 	if (!parsed.ok) {
-// 		return parsed;
-// 	}
-// 	if (!Number.isInteger(parsed.value)) {
-// 		return { ok: false, error: name + " must be a whole number, got '" + text + "'" };
-// 	}
-// 	return parsed;
-// }
-
 /**
  * The 404 for an id no file has.
  *

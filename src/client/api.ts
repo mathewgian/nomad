@@ -26,12 +26,6 @@ export type BudgetSummary = {
 	title: string;
 };
 
-/** The body of GET /budgets/:id. */
-export type BudgetDetails = {
-	id: string;
-	title: string;
-};
-
 // --- shape checking ----------------------------------------------------------
 // A JSON body is `unknown` until it is checked. These helpers check it.
 
@@ -178,10 +172,10 @@ export function rawToBudgetSummary(raw: unknown): Result<BudgetSummary, string> 
  * Checks that a value is a BudgetDetails.
  *
  * @param {unknown} raw the GET /budgets/:id body
- * @returns {Result<BudgetDetails, string>} the details, or "expected a budget object" or the
+ * @returns {Result<BudgetSummary, string>} the details, or "expected a budget object" or the
  *   error for meanLevel or maxHeight
  */
-export function rawToBudgetDetails(raw: unknown): Result<BudgetDetails, string> {
+export function rawToBudgetDetails(raw: unknown): Result<BudgetSummary, string> {
 	const summary = rawToBudgetSummary(raw);
 	if (summary.ok === false) {
 		return summary;
@@ -359,10 +353,10 @@ export async function getBudgets(fetchLike: FetchLike): Promise<Result<BudgetSum
  *
  * @param {FetchLike} fetchLike the function to send the request with
  * @param {string} id the budget id
- * @returns {Promise<Result<BudgetDetails, string>>} the budget; otherwise getJson's error, such as
+ * @returns {Promise<Result<BudgetSummary, string>>} the budget; otherwise getJson's error, such as
  *   the 404's message for an unknown id, or a shape error
  */
-export async function getBudget(fetchLike: FetchLike, id: string): Promise<Result<BudgetDetails, string>> {
+export async function getBudget(fetchLike: FetchLike, id: string): Promise<Result<BudgetSummary, string>> {
 	const body = await getJson(fetchLike, "budgets/" + encodeURIComponent(id));
 	if (body.ok === false) {
 		return { ok: false, error: body.error };

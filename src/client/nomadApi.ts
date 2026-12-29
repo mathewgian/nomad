@@ -1,6 +1,6 @@
 import type { Result } from "@ubccpsc/210-toolkit/core";
 import type { Transaction } from "../server/model/nomad";
-import { getTransactions, getBudget, getBudgets, FetchLike, BudgetDetails, BudgetSummary, addTransaction as postBudgetTransaction, postJson, rawToTransaction } from "./api";
+import { getTransactions, getBudget, getBudgets, FetchLike, BudgetSummary, addTransaction as postBudgetTransaction, postJson, rawToTransaction } from "./api";
 
 /**
  * Everything the dashboard asks of the service. The dashboard depends on this contract, not
@@ -19,9 +19,9 @@ export interface NomadApi {
 	 * Describes one budget.
 	 *
 	 * @param {string} id the budget id
-	 * @returns {Promise<Result<BudgetDetails, string>>} the budget, or why it could not be found
+	 * @returns {Promise<Result<BudgetSummary, string>>} the budget, or why it could not be found
 	 */
-	budget(id: string): Promise<Result<BudgetDetails, string>>;
+	budget(id: string): Promise<Result<BudgetSummary, string>>;
 
 	/**
 	 * Lists a budget's transactions: one day's, or the whole month's.
@@ -72,9 +72,9 @@ export class HttpNomadApi implements NomadApi {
 	 * TODO (TASK T1): Write this method's contract.
 	 *
 	 * @param {string} id
-	 * @returns {Promise<Result<BudgetDetails, string>>}
+	 * @returns {Promise<Result<BudgetSummary, string>>}
 	 */
-	public budget(id: string): Promise<Result<BudgetDetails, string>> {
+	public budget(id: string): Promise<Result<BudgetSummary, string>> {
 		void id;
 		// return Promise.resolve({ ok: false, error: "not implemented" }); // stub
 		return getBudget(this.fetchLike, id);

@@ -1,4 +1,4 @@
-import type { BudgetDetails } from "../client/api";
+import type { BudgetSummary } from "../client/api";
 import type { Transaction } from "../server/model/nomad";
 import { displayChart } from "../view/nomad";
 import { requireElement } from "../dom";
@@ -35,11 +35,11 @@ export class BudgetChart {
 	 * TODO (TASK T3): Write this method's contract.
 	 *
 	 * @param {Transaction[]} transactions
-	 * @param {BudgetDetails} budget
+	 * @param {BudgetSummary} budget
 	 * @param {string} title
 	 * @returns {void}
 	 */
-	public show(transactions: Transaction[], budget: BudgetDetails, title: string): void {
+	public show(transactions: Transaction[], budget: BudgetSummary, title: string): void {
 		// void transactions;
 		// void budget;
 		// void title;

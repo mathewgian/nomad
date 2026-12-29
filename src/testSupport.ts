@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import type { Result } from "@ubccpsc/210-toolkit/core";
-import { FetchLike, BudgetDetails, BudgetSummary } from "./client/api";
+import { FetchLike, BudgetSummary } from "./client/api";
 import type { NomadApi } from "./client/nomadApi";
 import { Transaction } from "./server/model/nomad";
 import { startTestClient } from "./server/framework/testClient";
@@ -137,10 +137,10 @@ export class FakeNomadApi implements NomadApi {
 	 * Describes one budget.
 	 *
 	 * @param {string} id the budget id
-	 * @returns {Promise<Result<BudgetDetails, string>>} the budget, or "no budget with id '<id>'",
+	 * @returns {Promise<Result<BudgetSummary, string>>} the budget, or "no budget with id '<id>'",
 	 *   or the failure
 	 */
-	public budget(id: string): Promise<Result<BudgetDetails, string>> {
+	public budget(id: string): Promise<Result<BudgetSummary, string>> {
 		this.calls.push("budget " + id);
 		const seed = this.find(id);
 		if (typeof seed === "string") {
