@@ -43,7 +43,7 @@ export class Transaction {
     private name: string;
     private date: Date;
     private category: Category;
-    private amount: number = 0;
+    private amount: number;
 
     public constructor(name: string, date: Date, category: Category, amount: number) {
         if (0 > amount || 0 >= date.day || date.day > 31 || 0 >= date.month || date.month > 12 || 0 > date.year) {
@@ -56,7 +56,7 @@ export class Transaction {
     }
 
     public getName(): string {
-        return this.name.slice();
+        return this.name;
     }
 
     public getDate(): Date {
