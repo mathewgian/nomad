@@ -153,13 +153,13 @@ What I changed: present information as categories, associate each transaction wi
 
 * Clean, modern UI: pie chart allows users to visualize the state of their Budget class while reacting to additional Transaction instances by adjusting banner locations as needed
 
-### Areas of improvement
-
-* Cancel button in addTransaction dialog window does not work.  Users can still dismiss the dialog window by pressing the Escape key.  This can be resolved by connecting the pre-existing cancel button in index.html with a field/constructor/addEventListener that programs the addTransaction dialog window to disappear or return to the Dashboard. 
+### Areas of improvement 
 
 * "Total Income", "Total Expenses", "Total Savings", and "Cash Balance" are aggregated in index.html instead of Dashboard.showBudget().  Moving implementation into the showBudget() method then having index.html wire that value onto the frontend would allow for greater implementation freedom.
 
 * Filtering by year and category is done in index.html instead of Dashboard.showBudget().  Moving implementation into the showBudget() method then having index.html wire that value onto the frontend would allow for greater implementation freedom.
+
+* Work is being done to allow individual transactions to be deleted from the budget.
 
 
 ## Demo Video

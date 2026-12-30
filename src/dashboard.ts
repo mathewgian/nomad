@@ -42,9 +42,6 @@ export class Dashboard {
 	private readonly turnList: HTMLElement;
 	private readonly message: HTMLElement;
 	private readonly chart: BudgetChart;
-	// fetchLike: FetchLike;
-	/** The day shown, from 1 to LAST_DAY. Only the day buttons and playing change it. */
-	/** Stops the month playing; undefined while paused. See T3. */
 	private readonly api: NomadApi;
 	private budgetTransactions: Transaction[] = [];
 
@@ -67,7 +64,6 @@ export class Dashboard {
 		this.turnList = requireElement<HTMLElement>(document, "#turns");
 		this.message = requireElement<HTMLElement>(document, "#message");
 		this.chart = new BudgetChart(requireElement<HTMLCanvasElement>(document, "#tides"));
-		// this.fetchLike = fetchLike;
 		this.api = api;
 	}
 

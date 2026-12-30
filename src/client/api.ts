@@ -172,27 +172,6 @@ export function rawToBudgetSummary(raw: unknown): Result<BudgetSummary, string> 
 }
 
 /**
- * Checks that a value is a BudgetDetails.
- *
- * @param {unknown} raw the GET /budgets/:id body
- * @returns {Result<BudgetSummary, string>} the details, or "expected a budget object" or the
- *   error for meanLevel or maxHeight
- */
-export function rawToBudgetDetails(raw: unknown): Result<BudgetSummary, string> {
-	const summary = rawToBudgetSummary(raw);
-	if (summary.ok === false) {
-		return summary;
-	}
-	return {
-		ok: true,
-		value: {
-			id: summary.value.id,
-			title: summary.value.title,
-		},
-	};
-}
-
-/**
  * Checks that a value is a Transaction. Only the types are checked, not the ranges.
  *
  * @param {unknown} raw one transaction from a response body
@@ -360,7 +339,7 @@ export async function getBudget(fetchLike: FetchLike, id: string): Promise<Resul
 	if (body.ok === false) {
 		return { ok: false, error: body.error };
 	}
-	return rawToBudgetDetails(body.value);
+	return rawToBudgetSummary(body.value);
 }
 
 /**

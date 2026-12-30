@@ -33,6 +33,14 @@ export interface NomadApi {
 	 */
 	transactions(id: string, day?: number): Promise<Result<Transaction[], string>>;
 
+	/**
+	 * Adds a transaction to a budget.
+	 *
+	 * @param {string} id the budget id
+	 * @param {Transaction} transaction the transaction being added
+	 * @returns {Promise<Result<Transaction, string>>} the transaction being added, or why
+	 *   it could not be added
+	 */
 	addTransaction(id: string, transaction: Transaction): Promise<Result<Transaction, string>>;
 }
 
@@ -45,7 +53,6 @@ export interface NomadApi {
  * TODO (TASK T1): Describe what an HttpNomadApi is.
  */
 export class HttpNomadApi implements NomadApi {
-	// TODO (TASK T1): a private field for the fetch function
 	private fetchLike: FetchLike;
 
 	/**
@@ -54,7 +61,6 @@ export class HttpNomadApi implements NomadApi {
 	 * @param {FetchLike} fetchLike
 	 */
 	public constructor(fetchLike: FetchLike) {
-		// void fetchLike; // stub
 		this.fetchLike = fetchLike;
 	}
 
@@ -64,7 +70,6 @@ export class HttpNomadApi implements NomadApi {
 	 * @returns {Promise<Result<BudgetSummary[], string>>}
 	 */
 	public budgets(): Promise<Result<BudgetSummary[], string>> {
-		// return Promise.resolve({ ok: false, error: "not implemented" }); // stub
 		return getBudgets(this.fetchLike);
 	}
 
@@ -75,8 +80,6 @@ export class HttpNomadApi implements NomadApi {
 	 * @returns {Promise<Result<BudgetSummary, string>>}
 	 */
 	public budget(id: string): Promise<Result<BudgetSummary, string>> {
-		void id;
-		// return Promise.resolve({ ok: false, error: "not implemented" }); // stub
 		return getBudget(this.fetchLike, id);
 	}
 
@@ -88,9 +91,6 @@ export class HttpNomadApi implements NomadApi {
 	 * @returns {Promise<Result<Transaction[], string>>}
 	 */
 	public transactions(id: string, day?: number): Promise<Result<Transaction[], string>> {
-		// void id;
-		// void day;
-		// return Promise.resolve({ ok: false, error: "not implemented" }); // stub
 		return getTransactions(this.fetchLike, id, day);
 		// Explainer_4. code that fetches the server.ts send transactions JSON body by id and day (if available) to send to getTransactions() in api.ts
 	}

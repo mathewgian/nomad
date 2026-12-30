@@ -4,7 +4,7 @@ import type { Transaction } from "../server/model/nomad";
 import { splineCurveMonotone } from "chart.js/helpers";
 import { empty } from "@ubccpsc/210-toolkit";
 
-// TASK T1: the view functions. Each turns data from the service into what the
+// The view functions. Each turns data from the service into what the
 // page shows, as a plain value: no DOM, no fetch. That makes them easy to
 // test. See README.md T1.
 
@@ -103,105 +103,6 @@ export function displayChart(
 export function chartTitle(budgetTitle: string): string {
 	return budgetTitle;
 }
-
-/** The number of days in the month the budgets have transactions for. Provided. */
-export const LAST_DAY = 30;
-
-// /** One high or low tide: the hour it turns, and the height of the water then. Provided. */
-// export type TideTurn = {
-// 	kind: "high" | "low";
-// 	hour: number;
-// 	height: number;
-// };
-
-// /**
-//  * TODO (TASK T1): Write this function's contract.
-//  *
-//  * @param {Transaction[]} transactions
-//  * @returns {TideTurn[]}
-//  */
-// export function highsAndLows(transactions: Transaction[]): TideTurn[] {
-// 	// TODO (TASK T1): the day's highs and lows, in time order. README.md T1
-// 	// says what counts as one.
-// 	void transactions;
-// 	// return []; // stub
-// 	const TideTurnArray = [];
-
-// 	for (let i = 1; i < transactions.length - 1; i++) {
-// 		if (transactions[i].height > transactions[i - 1].height && transactions[i].height > transactions[i + 1].height) {
-// 			TideTurnArray.push({
-// 				kind: "high" as const,
-// 				hour: transactions[i].hour,
-// 				height: transactions[i].height,
-// 			});
-// 		} else if (transactions[i].height < transactions[i - 1].height && transactions[i].height < transactions[i + 1].height) {
-// 			TideTurnArray.push({
-// 				kind: "low" as const,
-// 				hour: transactions[i].hour,
-// 				height: transactions[i].height,
-// 			});
-// 		} else if (transactions[i].height === transactions[i - 1].height) {
-// 			if (transactions[i].height > transactions[i + 1].height) {
-// 				TideTurnArray.push({
-// 					kind: "high" as const,
-// 					hour: transactions[i - 1].hour,
-// 					height: transactions[i - 1].height,
-// 				});
-// 			} else {
-// 				TideTurnArray.push({
-// 					kind: "low" as const,
-// 					hour: transactions[i - 1].hour,
-// 					height: transactions[i - 1].height,
-// 				});
-// 			}
-// 		}
-// 	}
-// 	return TideTurnArray;
-// }
-
-// /**
-//  * TODO (TASK T1): Write this function's contract.
-//  *
-//  * @param {TideTurn} turn
-//  * @returns {string}
-//  */
-// export function turnLabel(turn: TideTurn): string {
-// 	// TODO (TASK T1): "High tide at HH:00, H.HH m" or "Low tide at HH:00, H.HH m"
-// 	void turn;
-// 	// return ""; // stub
-// 	function countDecimals(num: number): number {
-// 		if (Number.isInteger(num)) {
-// 			return 0;
-// 		}
-// 		const DecimalPlaces = num.toString().split(".");
-// 		return DecimalPlaces[1] ? DecimalPlaces[1].length : 0;
-// 	}
-
-// 	if (turn.kind === "high") {
-// 		if (turn.hour < 10) {
-// 			if (countDecimals(turn.height) === 1) {
-// 				return "High tide at " + "0" + turn.hour + ":00, " + turn.height + "0 m";
-// 			}
-// 			return "High tide at " + "0" + turn.hour + ":00, " + turn.height + " m";
-// 		}
-// 		if (countDecimals(turn.height) === 1) {
-// 			return "High tide at " + turn.hour + ":00, " + turn.height + "0 m";
-// 		}
-// 		return "High tide at " + turn.hour + ":00, " + turn.height + " m";
-// 	}
-// 	if (turn.kind === "low") {
-// 		if (turn.hour < 10) {
-// 			if (countDecimals(turn.height) === 1) {
-// 				return "Low tide at " + "0" + turn.hour + ":00, " + turn.height + "0 m";
-// 			}
-// 			return "Low tide at " + "0" + turn.hour + ":00, " + turn.height + " m";
-// 		}
-// 		if (countDecimals(turn.height) === 1) {
-// 			return "Low tide at " + turn.hour + ":00, " + turn.height + "0 m";
-// 		}
-// 	}
-// 	return "Low tide at " + turn.hour + ":00, " + turn.height + " m";
-// }
 
 /**
  * TODO (TASK T3): Write this function's contract.

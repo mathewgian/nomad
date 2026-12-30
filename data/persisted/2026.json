@@ -5,10 +5,30 @@
       "date": {
         "day": 1,
         "month": 1,
+        "year": 2000
+      },
+      "category": "Income",
+      "amount": 20
+    },
+    {
+      "name": "test",
+      "date": {
+        "day": 1,
+        "month": 1,
         "year": 2020
       },
       "category": "Income",
       "amount": 2000
+    },
+    {
+      "name": "test",
+      "date": {
+        "day": 1,
+        "month": 1,
+        "year": 2026
+      },
+      "category": "Income",
+      "amount": 5
     },
     {
       "name": "Wage",
@@ -199,16 +219,6 @@
       },
       "category": "Income",
       "amount": 5000
-    },
-    {
-      "name": "test",
-      "date": {
-        "day": 1,
-        "month": 1,
-        "year": 2000
-      },
-      "category": "Income",
-      "amount": 20
     }
   ],
   "expenses": [
@@ -271,6 +281,16 @@
       },
       "category": "Entertainment & Recreation",
       "amount": 890
+    },
+    {
+      "name": "Testing",
+      "date": {
+        "day": 1,
+        "month": 1,
+        "year": 2000
+      },
+      "category": "Personal Expenses",
+      "amount": 777
     }
   ],
   "savings": [
