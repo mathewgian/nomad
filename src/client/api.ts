@@ -26,6 +26,15 @@ export type BudgetSummary = {
 	title: string;
 };
 
+export type BudgetDetails = {
+	id: string;
+	title: string;
+	income: number;
+	expenses: number;
+	savings: number;
+	cashBalance: number;
+}
+
 // --- shape checking ----------------------------------------------------------
 // A JSON body is `unknown` until it is checked. These helpers check it.
 
@@ -162,11 +171,85 @@ export function rawToBudgetSummary(raw: unknown): Result<BudgetSummary, string> 
 		return title;
 	}
 
+	// const income = numberField(fields.value, "income");
+	// if (income.ok === false) {
+	// 	return income;
+	// }
+
+	// const expenses = numberField(fields.value, "expenses");
+	// if (expenses.ok === false) {
+	// 	return expenses;
+	// }
+
+	// const savings = numberField(fields.value, "savings");
+	// if (savings.ok === false) {
+	// 	return savings;
+	// }
+
+	// const cashBalance = numberField(fields.value, "cashBalance");
+	// if (cashBalance.ok === false) {
+	// 	return cashBalance;
+	// }
+
 	return { 
 		ok: true, 
 		value: { 
 			id: id.value, 
-			title: title.value 
+			title: title.value,
+			// income: income.value,
+			// expenses: expenses.value,
+			// savings: savings.value,
+			// cashBalance: cashBalance.value,
+		} 
+	};
+}
+
+/**
+ * Checks that a value is a BudgetSummary.
+ *
+ * @param {unknown} raw one entry of the GET /budgets body
+ * @returns {Result<BudgetSummary, string>} the summary, or "expected a budget object" or the
+ *   first bad field's error
+ */
+export function rawToBudgetDetails(raw: unknown): Result<BudgetDetails, string> {
+	const summary = rawToBudgetSummary(raw);
+	const fields = fieldsOf(raw);
+	if (summary.ok === false) {
+		return summary;
+	}
+	if (fields.ok === false) {
+		return fields;
+	}
+
+	const income = numberField(fields.value, "income");
+	if (income.ok === false) {
+		return income;
+	}
+
+	const expenses = numberField(fields.value, "expenses");
+	if (expenses.ok === false) {
+		return expenses;
+	}
+
+	const savings = numberField(fields.value, "savings");
+	if (savings.ok === false) {
+		return savings;
+	}
+
+	const cashBalance = numberField(fields.value, "cashBalance");
+	if (cashBalance.ok === false) {
+		return cashBalance;
+	}
+
+	return { 
+		ok: true, 
+		value: { 
+			id: summary.value.id, 
+			title: summary.value.title,
+			income: income.value,
+			expenses: expenses.value,
+			savings: savings.value,
+			cashBalance: cashBalance.value,
 		} 
 	};
 }
@@ -334,12 +417,12 @@ export async function getBudgets(fetchLike: FetchLike): Promise<Result<BudgetSum
  * @returns {Promise<Result<BudgetSummary, string>>} the budget; otherwise getJson's error, such as
  *   the 404's message for an unknown id, or a shape error
  */
-export async function getBudget(fetchLike: FetchLike, id: string): Promise<Result<BudgetSummary, string>> {
+export async function getBudget(fetchLike: FetchLike, id: string): Promise<Result<BudgetDetails, string>> {
 	const body = await getJson(fetchLike, "budgets/" + encodeURIComponent(id));
 	if (body.ok === false) {
-		return { ok: false, error: body.error };
+		return body;
 	}
-	return rawToBudgetSummary(body.value);
+	return rawToBudgetDetails(body.value);
 }
 
 /**
@@ -362,7 +445,7 @@ export async function getTransactions(
 		return { ok: false, error: body.error }
 	}
 	return toList(body.value, rawToTransaction);
-	// Explainer_5. sends the fetched transactions JSON body by id and day from nomadApi.ts and sends it to dashboard.ts showBudget()
+	// Explainer_5. sends the fetched transactions JSON body by id and day from nomadApi.ts and sends it to dashboard.ts showBudget(), in getBudget() it uses rawToBudgetSummary to instantiate a BudgetSummary and sends it to dashboard.ts
 }
 
 export async function addTransaction(

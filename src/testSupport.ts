@@ -1,8 +1,8 @@
 import { readFile } from "node:fs/promises";
 import type { Result } from "@ubccpsc/210-toolkit/core";
-import { FetchLike, BudgetSummary } from "./client/api";
+import { FetchLike, BudgetSummary, BudgetDetails } from "./client/api";
 import type { NomadApi } from "./client/nomadApi";
-import { Transaction } from "./server/model/nomad";
+import { Budget, Transaction } from "./server/model/nomad";
 import { startTestClient } from "./server/framework/testClient";
 import type { BudgetSeed } from "./server/service";
 
@@ -114,7 +114,7 @@ export class FakeNomadApi implements NomadApi {
 	}
 
 	/**
-	 * Lists the budgets.
+	 * Lists the budgets in summary form.
 	 *
 	 * @returns {Promise<Result<BudgetSummary[], string>>} one summary per seed, in seed order, or
 	 *   the failure
@@ -124,29 +124,50 @@ export class FakeNomadApi implements NomadApi {
 		if (this.failure !== undefined) {
 			return Promise.resolve({ ok: false, error: this.failure });
 		}
+
 		const summaries = this.seeds.map(
 			(seed: BudgetSeed): BudgetSummary => ({
 				id: seed.info.id,
 				title: seed.info.title,
 			}),
 		);
-		return Promise.resolve({ ok: true, value: summaries });
+
+		return Promise.resolve({ 
+			ok: true, 
+			value: summaries 
+		});
 	}
 
 	/**
-	 * Describes one budget.
+	 * Describes one budget in detailed form.
 	 *
 	 * @param {string} id the budget id
 	 * @returns {Promise<Result<BudgetSummary, string>>} the budget, or "no budget with id '<id>'",
 	 *   or the failure
 	 */
-	public budget(id: string): Promise<Result<BudgetSummary, string>> {
+	public budget(id: string): Promise<Result<BudgetDetails, string>> {
 		this.calls.push("budget " + id);
 		const seed = this.find(id);
+
 		if (typeof seed === "string") {
 			return Promise.resolve({ ok: false, error: seed });
 		}
-		return Promise.resolve({ ok: true, value: { ...seed.info } });
+
+		const budget = new Budget();
+		for (const transaction of seed.transactions) {
+			budget.addTransaction(transaction);
+		}
+
+		return Promise.resolve({ 
+			ok: true, 
+			value: { 
+				...seed.info,
+				income: budget.sumIncome(),
+				expenses: budget.sumExpenses(),
+				savings: budget.sumSavings(),
+				cashBalance: budget.cashBalance()
+			} 
+		});
 	}
 
 	/**

@@ -219,9 +219,39 @@
       },
       "category": "Income",
       "amount": 5000
+    },
+    {
+      "name": "TestTransactionWithNewCalculationModel",
+      "date": {
+        "day": 30,
+        "month": 12,
+        "year": 2026
+      },
+      "category": "Income",
+      "amount": 754.01
+    },
+    {
+      "name": "CashBack",
+      "date": {
+        "day": 12,
+        "month": 3,
+        "year": 2026
+      },
+      "category": "Income",
+      "amount": 0.1
     }
   ],
   "expenses": [
+    {
+      "name": "Testing",
+      "date": {
+        "day": 1,
+        "month": 1,
+        "year": 2000
+      },
+      "category": "Personal Expenses",
+      "amount": 777
+    },
     {
       "name": "Savio Volpe",
       "date": {
@@ -283,14 +313,24 @@
       "amount": 890
     },
     {
-      "name": "Testing",
+      "name": "Minus",
       "date": {
-        "day": 1,
-        "month": 1,
-        "year": 2000
+        "day": 30,
+        "month": 12,
+        "year": 2026
       },
       "category": "Personal Expenses",
-      "amount": 777
+      "amount": 0.1
+    },
+    {
+      "name": "Minus2",
+      "date": {
+        "day": 30,
+        "month": 12,
+        "year": 2026
+      },
+      "category": "Travel",
+      "amount": 0.01
     }
   ],
   "savings": [

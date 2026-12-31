@@ -155,8 +155,6 @@ What I changed: present information as categories, associate each transaction wi
 
 ### Areas of improvement 
 
-* "Total Income", "Total Expenses", "Total Savings", and "Cash Balance" are aggregated in index.html instead of Dashboard.showBudget().  Moving implementation into the showBudget() method then having index.html wire that value onto the frontend would allow for greater implementation freedom.
-
 * Filtering by year and category is done in index.html instead of Dashboard.showBudget().  Moving implementation into the showBudget() method then having index.html wire that value onto the frontend would allow for greater implementation freedom.
 
 * Work is being done to allow individual transactions to be deleted from the budget.

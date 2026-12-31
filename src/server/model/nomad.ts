@@ -97,20 +97,25 @@ export class Budget {
     }
 
     public sumTransactions(transactions: Transaction[]): number { // sumIncome, sumExpenses, sumSavings can call this, and amend sumTransactions to use Category as a parameter
-        const sumTransactions: number | undefined = transactions
-            .reduce((sum: number, transaction: Transaction) => sum + transaction.getAmount(), 0);
+        return transactions.reduce((sum: number, transaction: Transaction) => sum + transaction.getAmount(), 0);
+    }
 
-        if (sumTransactions === undefined) {
-            return 0
-        } else {
-            return sumTransactions;
-        }
+    public sumIncome(): number {
+        return this.sumTransactions(this.income);
+    }
+
+    public sumExpenses(): number {
+        return this.sumTransactions(this.expenses);
+    }
+
+    public sumSavings(): number {
+        return this.sumTransactions(this.savings);
     }
 
     public cashBalance(): number {
-        return this.sumTransactions(this.income)
-            - this.sumTransactions(this.expenses)
-            - this.sumTransactions(this.savings);
+        return this.sumIncome()
+            - this.sumExpenses()
+            - this.sumSavings();
     }
 
     public filterYear(transactions: Transaction[], fromYear: Date, toYear: Date): Transaction[] {

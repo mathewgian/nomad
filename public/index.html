@@ -776,10 +776,7 @@
 				reloadDashboard();
 			});
 
-			function showTotals(transactions) {
-				let income = 0;
-				let expenses = 0;
-				let savings = 0;
+			function renderTransactionTables(transactions) {
 				const incomeTransactions = [];
 				const expenseTransactions = [];
 				const savingsTransactions = [];
@@ -789,13 +786,10 @@
 					if (!Number.isFinite(amount)) continue;
 
 					if (transaction.category === "Income") {
-						income += amount;
 						incomeTransactions.push(transaction);
 					} else if (expenseCategories.has(transaction.category)) {
-						expenses += amount;
 						expenseTransactions.push(transaction);
 					} else if (savingsCategories.has(transaction.category)) {
-						savings += amount;
 						savingsTransactions.push(transaction);
 					}
 				}
@@ -803,6 +797,7 @@
 				function renderTransactions(bodyId, items) {
 					const body = document.getElementById(bodyId);
 					if (!body) return;
+
 					const ordered = [...items].sort((a, b) =>
 						a.date.year - b.date.year || a.date.month - b.date.month || a.date.day - b.date.day,
 					);
@@ -817,11 +812,13 @@
 							`${String(date.day).padStart(2, "0")}/${String(date.month).padStart(2, "0")}/${date.year}`,
 							money.format(Number(transaction.amount)),
 						];
+
 						for (const value of values) {
 							const cell = document.createElement("td");
 							cell.textContent = String(value);
 							row.appendChild(cell);
 						}
+
 						row.lastElementChild.classList.add("amount");
 						row.children[2].classList.add("date");
 						body.appendChild(row);
@@ -831,14 +828,9 @@
 				renderTransactions("income-transactions", incomeTransactions);
 				renderTransactions("expense-transactions", expenseTransactions);
 				renderTransactions("savings-transactions", savingsTransactions);
-
-				document.querySelector("#total-income").textContent = money.format(income);
-				document.querySelector("#total-expenses").textContent = money.format(expenses);
-				document.querySelector("#total-savings").textContent = money.format(savings);
-				document.querySelector("#cash-balance").textContent = money.format(income - expenses - savings);
 			}
 
-			// Filter the dashboard's transaction responses and refresh totals and tables.
+			// Filter the dashboard's transaction responses and refresh transaction tables
 			const browserFetch = window.fetch.bind(window);
 			window.fetch = async (input, init) => {
 				const response = await browserFetch(input, init);
@@ -853,7 +845,7 @@
 						if (isFullList) allTransactions = transactions;
 						if (isFullList) updateFilterOptions(allTransactions);
 						const visibleTransactions = filterTransactions(transactions);
-						if (isFullList) showTotals(visibleTransactions);
+						if (isFullList) renderTransactionTables(visibleTransactions);
 						if (activeFilter) {
 							return new Response(JSON.stringify(visibleTransactions), {
 								status: response.status,

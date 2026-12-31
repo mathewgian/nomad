@@ -33,7 +33,11 @@ function unknownBudget(id: string): HttpResponse {
 export function listBudgets(_request: HttpRequest, service: BudgetService): HttpResponse {
 	const summaries = service.entries.map((entry: BudgetEntry) => ({
 		id: entry.info.id,
-		title: entry.info.title
+		title: entry.info.title, // both id and title can be condensed as ...entry.info because it copies entry.info's (BudgetInfo) own enumerable properties which grants implementation freedom to add fields to BudgetInfo without changing here as well
+		// income: entry.budget.sumIncome(),
+		// expenses: entry.budget.sumExpenses(),
+		// savings: entry.budget.sumSavings(),
+		// cashBalance: entry.budget.cashBalance()
 	}));
 	return respond(200, summaries);
 }
@@ -50,7 +54,14 @@ export function getBudget(request: HttpRequest, service: BudgetService): HttpRes
 	if (entry === undefined) {
 		return unknownBudget(request.params.id);
 	}
-	return respond(200, entry.info);
+	return respond(200, {
+		id: entry.info.id,
+		title: entry.info.title, // both id and title can be condensed as ...entry.info because it copies entry.info's (BudgetInfo) own enumerable properties which grants implementation freedom to add fields to BudgetInfo without changing here as well
+		income: entry.budget.sumIncome(),
+		expenses: entry.budget.sumExpenses(),
+		savings: entry.budget.sumSavings(),
+		cashBalance: entry.budget.cashBalance()
+}); // Explainer_2. the code that sends the Budget class here to calculate income, expenses, savings, and cashBalance with the given params, then to server.ts, nomadApi.ts, api.ts, and dashboard.ts to output to user
 }
 
 /**

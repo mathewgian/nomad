@@ -44,6 +44,10 @@ export class Dashboard {
 	private readonly chart: BudgetChart;
 	private readonly api: NomadApi;
 	private budgetTransactions: Transaction[] = [];
+	private readonly totalIncome: HTMLElement;
+	private readonly totalExpenses: HTMLElement;
+	private readonly totalSavings: HTMLElement;
+	private readonly cashBalance: HTMLElement;
 
 	/**
 	 * Finds every element of the page contract and creates an empty chart.
@@ -65,6 +69,10 @@ export class Dashboard {
 		this.message = requireElement<HTMLElement>(document, "#message");
 		this.chart = new BudgetChart(requireElement<HTMLCanvasElement>(document, "#tides"));
 		this.api = api;
+		this.totalIncome = requireElement<HTMLElement>(document, "#total-income");
+		this.totalExpenses = requireElement<HTMLElement>(document, "#total-expenses");
+		this.totalSavings = requireElement<HTMLElement>(document, "#total-savings");
+		this.cashBalance = requireElement<HTMLElement>(document, "#cash-balance");
 	}
 
 	/**
@@ -134,6 +142,7 @@ export class Dashboard {
 	private async showBudget(): Promise<void> {
 		const budget = await this.api.budget(this.budget.value);
 		const transactions = await this.api.transactions(this.budget.value);
+
 		if (budget.ok === false) {
 			this.message.textContent = budget.error;
 			return;
@@ -142,12 +151,19 @@ export class Dashboard {
 			this.message.textContent = transactions.error;
 			return;
 		}
-		this.message.textContent = "";
-		const title = chartTitle(budget.value.title);
-		this.budgetTransactions = transactions.value;
-		// Explainer_6. shows an updated list of Budget Transactions received from api.ts if result.ok is not false
 
-		this.chart.show(this.budgetTransactions, budget.value, title);
+		// update budget contents
+		this.message.textContent = "";
+		this.budgetTransactions = transactions.value;
+		this.totalIncome.textContent = String(budget.value.income);
+		this.totalExpenses.textContent = String(budget.value.expenses);
+		this.totalSavings.textContent = String(budget.value.savings);
+		this.cashBalance.textContent = String(budget.value.cashBalance);
+
+		// defining constants for ease of use in this.chart.show() to show values needed to be displayed in pie chart
+		const title = chartTitle(budget.value.title);
+		
+		this.chart.show(this.budgetTransactions, budget.value, title); // Explainer_6. shows an updated list of Budget Transactions received from api.ts if result.ok is not false
 	}
 }
 
